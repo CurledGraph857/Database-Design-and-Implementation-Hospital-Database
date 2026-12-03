@@ -28,8 +28,8 @@ SET time_zone = "+00:00";
 --
 
 CREATE TABLE `alerts` (
-  `Alert_ID` char(36) NOT NULL,
-  `Communication_ID` char(36) NOT NULL,
+  `Alert_ID` uuid NOT NULL,
+  `Communication_ID` uuid NOT NULL,
   `Alert_message` varchar(500) NOT NULL,
   `Alert_Severe` tinyint(1) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -41,9 +41,9 @@ CREATE TABLE `alerts` (
 --
 
 CREATE TABLE `attending_staff` (
-  `Attending_Staff_ID` char(36) NOT NULL,
-  `Patient_ID` char(36) DEFAULT NULL,
-  `Staff_ID` char(36) NOT NULL
+  `Attending_Staff_ID` uuid NOT NULL,
+  `Patient_ID` uuid DEFAULT NULL,
+  `Staff_ID` uuid NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -53,7 +53,7 @@ CREATE TABLE `attending_staff` (
 --
 
 CREATE TABLE `attending_staff_date_time` (
-  `Attending_Staff_ID` char(36) NOT NULL,
+  `Attending_Staff_ID` uuid NOT NULL,
   `Attending_DateTime` datetime NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -64,12 +64,12 @@ CREATE TABLE `attending_staff_date_time` (
 --
 
 CREATE TABLE `communication` (
-  `Communication_ID` char(36) NOT NULL,
-  `User_ID` char(36) NOT NULL,
+  `Communication_ID` uuid NOT NULL,
+  `User_ID` uuid NOT NULL,
   `Template` varchar(100) DEFAULT NULL,
   `Timestamp` datetime NOT NULL,
   `Delivery_status` tinyint(4) NOT NULL,
-  `Message_ID` char(36) NOT NULL,
+  `Message_ID` uuid NOT NULL,
   `Message_contents` varchar(1000) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -80,10 +80,10 @@ CREATE TABLE `communication` (
 --
 
 CREATE TABLE `diagnoses_details` (
-  `Diagnoses_ID` char(36) NOT NULL,
-  `Patient_ID` char(36) DEFAULT NULL,
+  `Diagnoses_ID` uuid NOT NULL,
+  `Patient_ID` uuid DEFAULT NULL,
   `Condition_description` varchar(255) NOT NULL,
-  `Staff_ID` char(36) NOT NULL,
+  `Staff_ID` uuid NOT NULL,
   `is_active` tinyint(1) NOT NULL DEFAULT 1,
   `deleted_at` datetime DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -95,9 +95,9 @@ CREATE TABLE `diagnoses_details` (
 --
 
 CREATE TABLE `emergency_contact_number` (
-  `Emergency_Contact_ID` char(36) NOT NULL,
-  `Patient_ID` char(36) NOT NULL,
-  `Phone_Number_ID` char(36) NOT NULL
+  `Emergency_Contact_ID` uuid NOT NULL,
+  `Patient_ID` uuid NOT NULL,
+  `Phone_Number_ID` uuid NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -107,9 +107,9 @@ CREATE TABLE `emergency_contact_number` (
 --
 
 CREATE TABLE `follow_up_test_chain` (
-  `Test_chain_ID` char(36) NOT NULL,
-  `Laboratory_test_info_ID` char(36) NOT NULL,
-  `Laboratory_order_ID` char(36) NOT NULL
+  `Test_chain_ID` uuid NOT NULL,
+  `Laboratory_test_info_ID` uuid NOT NULL,
+  `Laboratory_order_ID` uuid NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -119,11 +119,11 @@ CREATE TABLE `follow_up_test_chain` (
 --
 
 CREATE TABLE `laboratory_order` (
-  `Laboratory_order_ID` char(36) NOT NULL,
-  `Order_ID` char(36) NOT NULL,
-  `Department_ID` char(36) NOT NULL,
-  `Test_chain_ID` char(36) NOT NULL,
-  `Laboratory_test_info_ID` char(36) NOT NULL,
+  `Laboratory_order_ID` uuid NOT NULL,
+  `Order_ID` uuid NOT NULL,
+  `Department_ID` uuid NOT NULL,
+  `Test_chain_ID` uuid NOT NULL,
+  `Laboratory_test_info_ID` uuid NOT NULL,
   `is_active` tinyint(1) NOT NULL DEFAULT 1,
   `deleted_at` datetime DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -135,7 +135,7 @@ CREATE TABLE `laboratory_order` (
 --
 
 CREATE TABLE `laboratory_test_info` (
-  `Laboratory_test_info_ID` char(36) NOT NULL,
+  `Laboratory_test_info_ID` uuid NOT NULL,
   `Result` varchar(255) DEFAULT NULL,
   `Panels` varchar(255) DEFAULT NULL,
   `Collection` varchar(255) NOT NULL,
@@ -144,7 +144,7 @@ CREATE TABLE `laboratory_test_info` (
   `Reference_range` int(11) DEFAULT NULL,
   `Abnormal_flag` varchar(50) DEFAULT NULL,
   `Verification` varchar(50) DEFAULT NULL,
-  `Staff_id` char(36) NOT NULL,
+  `Staff_id` uuid NOT NULL,
   `is_active` tinyint(1) NOT NULL DEFAULT 1,
   `deleted_at` datetime DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -156,7 +156,7 @@ CREATE TABLE `laboratory_test_info` (
 --
 
 CREATE TABLE `message` (
-  `Message_ID` char(36) NOT NULL,
+  `Message_ID` uuid NOT NULL,
   `Message_contents` varchar(1000) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -167,8 +167,8 @@ CREATE TABLE `message` (
 --
 
 CREATE TABLE `middlename` (
-  `MiddleName_ID` char(36) NOT NULL,
-  `User_ID` char(36) NOT NULL,
+  `MiddleName_ID` uuid NOT NULL,
+  `User_ID` uuid NOT NULL,
   `MiddleName` varchar(100) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -179,8 +179,8 @@ CREATE TABLE `middlename` (
 --
 
 CREATE TABLE `next_of_kin_info` (
-  `Next_Of_Kin_ID` char(36) NOT NULL,
-  `Phone_Number_ID` char(36) NOT NULL,
+  `Next_Of_Kin_ID` uuid NOT NULL,
+  `Phone_Number_ID` uuid NOT NULL,
   `Last_Name` varchar(100) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -191,8 +191,8 @@ CREATE TABLE `next_of_kin_info` (
 --
 
 CREATE TABLE `notifications` (
-  `Notifications_ID` char(36) NOT NULL,
-  `User_id` char(36) NOT NULL,
+  `Notifications_ID` uuid NOT NULL,
+  `User_id` uuid NOT NULL,
   `Communication_channel` varchar(50) NOT NULL,
   `Notification_message` varchar(1000) NOT NULL,
   `Template` varchar(100) DEFAULT NULL,
@@ -206,12 +206,12 @@ CREATE TABLE `notifications` (
 --
 
 CREATE TABLE `patient_case_info` (
-  `Case_ID` char(36) NOT NULL,
+  `Case_ID` uuid NOT NULL,
   `Condition_severe` tinyint(1) NOT NULL DEFAULT 0,
-  `Attending_staff_list_ID` char(36) NOT NULL,
+  `Attending_staff_list_ID` uuid NOT NULL,
   `Case_open_date` datetime NOT NULL DEFAULT current_timestamp(),
   `Case_close_date` datetime DEFAULT NULL,
-  `Symptom_ID` char(36) DEFAULT NULL,
+  `Symptom_ID` uuid DEFAULT NULL,
   `is_active` tinyint(1) NOT NULL DEFAULT 1,
   `deleted_at` datetime DEFAULT NULL
 ) ;
@@ -223,15 +223,15 @@ CREATE TABLE `patient_case_info` (
 --
 
 CREATE TABLE `patient_medical_record` (
-  `Patient_ID` char(36) NOT NULL,
+  `Patient_ID` uuid NOT NULL,
   `MRN` varchar(50) DEFAULT NULL,
-  `User_ID` char(36) NOT NULL,
-  `Prescription_ID` char(36) DEFAULT NULL,
-  `Case_ID` char(36) DEFAULT NULL,
-  `User_contact_info_ID` char(36) DEFAULT NULL,
-  `Patient_case_history_ID` char(36) DEFAULT NULL,
-  `Diagnoses_ID` char(36) DEFAULT NULL,
-  `Next_Of_Kin_ID` char(36) DEFAULT NULL,
+  `User_ID` uuid NOT NULL,
+  `Prescription_ID` uuid DEFAULT NULL,
+  `Case_ID` uuid DEFAULT NULL,
+  `User_contact_info_ID` uuid DEFAULT NULL,
+  `Patient_case_history_ID` uuid DEFAULT NULL,
+  `Diagnoses_ID` uuid DEFAULT NULL,
+  `Next_Of_Kin_ID` uuid DEFAULT NULL,
   `Address` varchar(255) DEFAULT NULL,
   `Height` decimal(10,3) DEFAULT NULL,
   `is_active` tinyint(1) NOT NULL DEFAULT 1,
@@ -245,8 +245,8 @@ CREATE TABLE `patient_medical_record` (
 --
 
 CREATE TABLE `phone_number` (
-  `Phone_number_ID` char(36) NOT NULL,
-  `User_ID` char(36) NOT NULL,
+  `Phone_number_ID` uuid NOT NULL,
+  `User_ID` uuid NOT NULL,
   `Phone_number` varchar(30) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -257,8 +257,8 @@ CREATE TABLE `phone_number` (
 --
 
 CREATE TABLE `record_update_history` (
-  `Record_Update_ID` char(36) NOT NULL,
-  `Patient_ID` char(36) NOT NULL,
+  `Record_Update_ID` uuid NOT NULL,
+  `Patient_ID` uuid NOT NULL,
   `Record_Update_Action` varchar(255) NOT NULL,
   `Update_DateTime` datetime NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -270,8 +270,8 @@ CREATE TABLE `record_update_history` (
 --
 
 CREATE TABLE `staff_case_history` (
-  `Staff_ID` char(36) NOT NULL,
-  `Case_Id` char(36) NOT NULL
+  `Staff_ID` uuid NOT NULL,
+  `Case_Id` uuid NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -281,10 +281,10 @@ CREATE TABLE `staff_case_history` (
 --
 
 CREATE TABLE `staff_master_record` (
-  `Staff_ID` char(36) NOT NULL,
-  `User_ID` char(36) NOT NULL,
-  `Department_ID` char(36) NOT NULL,
-  `Schedule_ID` char(36) NOT NULL,
+  `Staff_ID` uuid NOT NULL,
+  `User_ID` uuid NOT NULL,
+  `Department_ID` uuid NOT NULL,
+  `Schedule_ID` uuid NOT NULL,
   `Staff_role` varchar(100) NOT NULL,
   `Office_number` int(11) DEFAULT NULL,
   `is_active` tinyint(1) NOT NULL DEFAULT 1,
@@ -298,7 +298,7 @@ CREATE TABLE `staff_master_record` (
 --
 
 CREATE TABLE `staff_sensitive_info` (
-  `Staff_ID` char(36) NOT NULL,
+  `Staff_ID` uuid NOT NULL,
   `Address` varchar(255) NOT NULL,
   `Password_Hash` varchar(255) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -310,7 +310,7 @@ CREATE TABLE `staff_sensitive_info` (
 --
 
 CREATE TABLE `symptom_list` (
-  `Symptom_ID` char(36) NOT NULL,
+  `Symptom_ID` uuid NOT NULL,
   `Symptom_Description` varchar(255) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -321,9 +321,9 @@ CREATE TABLE `symptom_list` (
 --
 
 CREATE TABLE `user_contact_info` (
-  `User_contact_info_ID` char(36) NOT NULL,
-  `User_ID` char(36) NOT NULL,
-  `Phone_number_ID` char(36) NOT NULL,
+  `User_contact_info_ID` uuid NOT NULL,
+  `User_ID` uuid NOT NULL,
+  `Phone_number_ID` uuid NOT NULL,
   `Email` varchar(255) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -334,13 +334,13 @@ CREATE TABLE `user_contact_info` (
 --
 
 CREATE TABLE `user_details` (
-  `User_ID` char(36) NOT NULL,
+  `User_ID` uuid NOT NULL,
   `FirstName` varchar(100) NOT NULL,
-  `MiddleName_ID` char(36) DEFAULT NULL,
+  `MiddleName_ID` uuid DEFAULT NULL,
   `Surname` varchar(100) NOT NULL,
-  `Sex_ID` char(36) NOT NULL,
+  `Sex_ID` uuid NOT NULL,
   `DOB` date NOT NULL,
-  `Phone_Number_ID` char(36) NOT NULL
+  `Phone_Number_ID` uuid NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -350,7 +350,7 @@ CREATE TABLE `user_details` (
 --
 
 CREATE TABLE `user_sex` (
-  `Sex_ID` char(36) NOT NULL,
+  `Sex_ID` uuid NOT NULL,
   `Sex_Type` varchar(50) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -361,8 +361,8 @@ CREATE TABLE `user_sex` (
 --
 
 CREATE TABLE `weight_history` (
-  `Weight_History_ID` char(36) NOT NULL,
-  `Patient_ID` char(36) NOT NULL,
+  `Weight_History_ID` uuid NOT NULL,
+  `Patient_ID` uuid NOT NULL,
   `Weight` int(11) NOT NULL,
   `Date` datetime NOT NULL DEFAULT current_timestamp()
 ) ;
