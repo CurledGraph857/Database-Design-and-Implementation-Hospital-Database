@@ -1196,7 +1196,7 @@ ALTER TABLE `bed`
   ADD PRIMARY KEY (`Bed_ID`),
   ADD UNIQUE KEY `unique_room_bed` (`Room_ID`,`Bed_Number`),
   ADD KEY `Room_ID` (`Room_ID`),
-  ADD KEY `Bed_Availability_Status` (`Bed_Availability_Status`);
+  ADD KEY `Bed_Availability_Status_ID` (`Bed_Availability_Status_ID`);
 
 ALTER TABLE `bed_availability_status`
   ADD PRIMARY KEY (`Bed_Availability_Status_ID`),
@@ -1621,7 +1621,7 @@ ALTER TABLE `appointment`
 
 ALTER TABLE `bed`
   ADD CONSTRAINT `bed_ibfk_1` FOREIGN KEY (`Room_ID`) REFERENCES `room` (`Room_ID`) ON UPDATE CASCADE,
-  ADD CONSTRAINT `bed_ibfk_2` FOREIGN KEY (`Bed_Availability_Status`) REFERENCES `bed_availability_status` (`Bed_Availability_Status_ID`) ON UPDATE CASCADE;
+  ADD CONSTRAINT `bed_ibfk_2` FOREIGN KEY (`Bed_Availability_Status_ID`) REFERENCES `bed_availability_status` (`Bed_Availability_Status_ID`) ON UPDATE CASCADE;
 
 ALTER TABLE `building`
   ADD CONSTRAINT `building_ibfk_1` FOREIGN KEY (`Facility_ID`) REFERENCES `facility` (`Facility_ID`) ON UPDATE CASCADE;
