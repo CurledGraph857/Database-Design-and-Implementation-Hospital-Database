@@ -1,6 +1,6 @@
 -- Merged hospital database: four source exports, 113 tables.
 -- Intended for a NEW empty database in phpMyAdmin / XAMPP (MariaDB 10.4+).
--- Native UUID columns converted to CHAR(36) for MariaDB 10.4 compatibility.
+-- Native UUID columns converted to uuid for MariaDB 10.4 compatibility.
 -- Existing foreign keys retained; no new cross-source relationships inferred.
 CREATE DATABASE IF NOT EXISTS `hospital_database` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE `hospital_database`;
@@ -12,66 +12,66 @@ SET time_zone = '+00:00';
 -- TABLES
 
 CREATE TABLE `alerts` (
-  `Alert_ID` char(36) NOT NULL,
-  `Communication_ID` char(36) NOT NULL,
+  `Alert_ID` uuid NOT NULL,
+  `Communication_ID` uuid NOT NULL,
   `Alert_message` varchar(500) NOT NULL,
   `Alert_Severe` tinyint(1) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `attending_staff` (
-  `Attending_Staff_ID` char(36) NOT NULL,
-  `Patient_ID` char(36) DEFAULT NULL,
-  `Staff_ID` char(36) NOT NULL
+  `Attending_Staff_ID` uuid NOT NULL,
+  `Patient_ID` uuid DEFAULT NULL,
+  `Staff_ID` uuid NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `attending_staff_date_time` (
-  `Attending_Staff_ID` char(36) NOT NULL,
+  `Attending_Staff_ID` uuid NOT NULL,
   `Attending_DateTime` datetime NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `communication` (
-  `Communication_ID` char(36) NOT NULL,
-  `User_ID` char(36) NOT NULL,
+  `Communication_ID` uuid NOT NULL,
+  `User_ID` uuid NOT NULL,
   `Template` varchar(100) DEFAULT NULL,
   `Timestamp` datetime NOT NULL,
   `Delivery_status` tinyint(4) NOT NULL,
-  `Message_ID` char(36) NOT NULL,
+  `Message_ID` uuid NOT NULL,
   `Message_contents` varchar(1000) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `diagnoses_details` (
-  `Diagnoses_ID` char(36) NOT NULL,
-  `Patient_ID` char(36) DEFAULT NULL,
+  `Diagnoses_ID` uuid NOT NULL,
+  `Patient_ID` uuid DEFAULT NULL,
   `Condition_description` varchar(255) NOT NULL,
-  `Staff_ID` char(36) NOT NULL,
+  `Staff_ID` uuid NOT NULL,
   `is_active` tinyint(1) NOT NULL DEFAULT 1,
   `deleted_at` datetime DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `emergency_contact_number` (
-  `Emergency_Contact_ID` char(36) NOT NULL,
-  `Patient_ID` char(36) NOT NULL,
-  `Phone_Number_ID` char(36) NOT NULL
+  `Emergency_Contact_ID` uuid NOT NULL,
+  `Patient_ID` uuid NOT NULL,
+  `Phone_Number_ID` uuid NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `follow_up_test_chain` (
-  `Test_chain_ID` char(36) NOT NULL,
-  `Laboratory_test_info_ID` char(36) NOT NULL,
-  `Laboratory_order_ID` char(36) NOT NULL
+  `Test_chain_ID` uuid NOT NULL,
+  `Laboratory_test_info_ID` uuid NOT NULL,
+  `Laboratory_order_ID` uuid NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `laboratory_order` (
-  `Laboratory_order_ID` char(36) NOT NULL,
-  `Order_ID` char(36) NOT NULL,
-  `Department_ID` char(36) NOT NULL,
-  `Test_chain_ID` char(36) NOT NULL,
-  `Laboratory_test_info_ID` char(36) NOT NULL,
+  `Laboratory_order_ID` uuid NOT NULL,
+  `Order_ID` uuid NOT NULL,
+  `Department_ID` uuid NOT NULL,
+  `Test_chain_ID` uuid NOT NULL,
+  `Laboratory_test_info_ID` uuid NOT NULL,
   `is_active` tinyint(1) NOT NULL DEFAULT 1,
   `deleted_at` datetime DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `laboratory_test_info` (
-  `Laboratory_test_info_ID` char(36) NOT NULL,
+  `Laboratory_test_info_ID` uuid NOT NULL,
   `Result` varchar(255) DEFAULT NULL,
   `Panels` varchar(255) DEFAULT NULL,
   `Collection` varchar(255) NOT NULL,
@@ -80,31 +80,31 @@ CREATE TABLE `laboratory_test_info` (
   `Reference_range` int(11) DEFAULT NULL,
   `Abnormal_flag` varchar(50) DEFAULT NULL,
   `Verification` varchar(50) DEFAULT NULL,
-  `Staff_id` char(36) NOT NULL,
+  `Staff_id` uuid NOT NULL,
   `is_active` tinyint(1) NOT NULL DEFAULT 1,
   `deleted_at` datetime DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `message` (
-  `Message_ID` char(36) NOT NULL,
+  `Message_ID` uuid NOT NULL,
   `Message_contents` varchar(1000) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `middlename` (
-  `MiddleName_ID` char(36) NOT NULL,
-  `User_ID` char(36) NOT NULL,
+  `MiddleName_ID` uuid NOT NULL,
+  `User_ID` uuid NOT NULL,
   `MiddleName` varchar(100) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `next_of_kin_info` (
-  `Next_Of_Kin_ID` char(36) NOT NULL,
-  `Phone_Number_ID` char(36) NOT NULL,
+  `Next_Of_Kin_ID` uuid NOT NULL,
+  `Phone_Number_ID` uuid NOT NULL,
   `Last_Name` varchar(100) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `notifications` (
-  `Notifications_ID` char(36) NOT NULL,
-  `User_id` char(36) NOT NULL,
+  `Notifications_ID` uuid NOT NULL,
+  `User_id` uuid NOT NULL,
   `Communication_channel` varchar(50) NOT NULL,
   `Notification_message` varchar(1000) NOT NULL,
   `Template` varchar(100) DEFAULT NULL,
@@ -112,26 +112,26 @@ CREATE TABLE `notifications` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `patient_case_info` (
-  `Case_ID` char(36) NOT NULL,
+  `Case_ID` uuid NOT NULL,
   `Condition_severe` tinyint(1) NOT NULL DEFAULT 0,
-  `Attending_staff_list_ID` char(36) NOT NULL,
+  `Attending_staff_list_ID` uuid NOT NULL,
   `Case_open_date` datetime NOT NULL DEFAULT current_timestamp(),
   `Case_close_date` datetime DEFAULT NULL,
-  `Symptom_ID` char(36) DEFAULT NULL,
+  `Symptom_ID` uuid DEFAULT NULL,
   `is_active` tinyint(1) NOT NULL DEFAULT 1,
   `deleted_at` datetime DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `patient_medical_record` (
-  `Patient_ID` char(36) NOT NULL,
+  `Patient_ID` uuid NOT NULL,
   `MRN` varchar(50) DEFAULT NULL,
-  `User_ID` char(36) NOT NULL,
-  `Prescription_ID` char(36) DEFAULT NULL,
-  `Case_ID` char(36) DEFAULT NULL,
-  `User_contact_info_ID` char(36) DEFAULT NULL,
-  `Patient_case_history_ID` char(36) DEFAULT NULL,
-  `Diagnoses_ID` char(36) DEFAULT NULL,
-  `Next_Of_Kin_ID` char(36) DEFAULT NULL,
+  `User_ID` uuid NOT NULL,
+  `Prescription_ID` uuid DEFAULT NULL,
+  `Case_ID` uuid DEFAULT NULL,
+  `User_contact_info_ID` uuid DEFAULT NULL,
+  `Patient_case_history_ID` uuid DEFAULT NULL,
+  `Diagnoses_ID` uuid DEFAULT NULL,
+  `Next_Of_Kin_ID` uuid DEFAULT NULL,
   `Address` varchar(255) DEFAULT NULL,
   `Height` decimal(10,3) DEFAULT NULL,
   `is_active` tinyint(1) NOT NULL DEFAULT 1,
@@ -139,28 +139,28 @@ CREATE TABLE `patient_medical_record` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `phone_number` (
-  `Phone_number_ID` char(36) NOT NULL,
-  `User_ID` char(36) NOT NULL,
+  `Phone_number_ID` uuid NOT NULL,
+  `User_ID` uuid NOT NULL,
   `Phone_number` varchar(30) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `record_update_history` (
-  `Record_Update_ID` char(36) NOT NULL,
-  `Patient_ID` char(36) NOT NULL,
+  `Record_Update_ID` uuid NOT NULL,
+  `Patient_ID` uuid NOT NULL,
   `Record_Update_Action` varchar(255) NOT NULL,
   `Update_DateTime` datetime NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `staff_case_history` (
-  `Staff_ID` char(36) NOT NULL,
-  `Case_Id` char(36) NOT NULL
+  `Staff_ID` uuid NOT NULL,
+  `Case_Id` uuid NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `staff_master_record` (
-  `Staff_ID` char(36) NOT NULL,
-  `User_ID` char(36) NOT NULL,
-  `Department_ID` char(36) NOT NULL,
-  `Schedule_ID` char(36) NOT NULL,
+  `Staff_ID` uuid NOT NULL,
+  `User_ID` uuid NOT NULL,
+  `Department_ID` uuid NOT NULL,
+  `Schedule_ID` uuid NOT NULL,
   `Staff_role` varchar(100) NOT NULL,
   `Office_number` int(11) DEFAULT NULL,
   `is_active` tinyint(1) NOT NULL DEFAULT 1,
@@ -168,225 +168,225 @@ CREATE TABLE `staff_master_record` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `staff_sensitive_info` (
-  `Staff_ID` char(36) NOT NULL,
+  `Staff_ID` uuid NOT NULL,
   `Address` varchar(255) NOT NULL,
   `Password_Hash` varchar(255) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `symptom_list` (
-  `Symptom_ID` char(36) NOT NULL,
+  `Symptom_ID` uuid NOT NULL,
   `Symptom_Description` varchar(255) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `user_contact_info` (
-  `User_contact_info_ID` char(36) NOT NULL,
-  `User_ID` char(36) NOT NULL,
-  `Phone_number_ID` char(36) NOT NULL,
+  `User_contact_info_ID` uuid NOT NULL,
+  `User_ID` uuid NOT NULL,
+  `Phone_number_ID` uuid NOT NULL,
   `Email` varchar(255) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `user_details` (
-  `User_ID` char(36) NOT NULL,
+  `User_ID` uuid NOT NULL,
   `FirstName` varchar(100) NOT NULL,
-  `MiddleName_ID` char(36) DEFAULT NULL,
+  `MiddleName_ID` uuid DEFAULT NULL,
   `Surname` varchar(100) NOT NULL,
-  `Sex_ID` char(36) NOT NULL,
+  `Sex_ID` uuid NOT NULL,
   `DOB` date NOT NULL,
-  `Phone_Number_ID` char(36) NOT NULL
+  `Phone_Number_ID` uuid NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `user_sex` (
-  `Sex_ID` char(36) NOT NULL,
+  `Sex_ID` uuid NOT NULL,
   `Sex_Type` varchar(50) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `weight_history` (
-  `Weight_History_ID` char(36) NOT NULL,
-  `Patient_ID` char(36) NOT NULL,
+  `Weight_History_ID` uuid NOT NULL,
+  `Patient_ID` uuid NOT NULL,
   `Weight` int(11) NOT NULL,
   `Date` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `admission` (
-  `Admission_ID` char(36) NOT NULL DEFAULT (uuid()),
-  `Bed_ID` char(36) NOT NULL,
-  `Order_ID` char(36) DEFAULT NULL,
-  `Admission_Type_ID` char(36) NOT NULL,
+  `Admission_ID` uuid NOT NULL DEFAULT (uuid()),
+  `Bed_ID` uuid NOT NULL,
+  `Order_ID` uuid DEFAULT NULL,
+  `Admission_Type_ID` uuid NOT NULL,
   `Admission_DateTime` datetime NOT NULL DEFAULT current_timestamp(),
   `Discharge_DateTime` datetime DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `admission_type` (
-  `Admission_Type_ID` char(36) NOT NULL DEFAULT (uuid()),
+  `Admission_Type_ID` uuid NOT NULL DEFAULT (uuid()),
   `Admission_Type` varchar(100) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `arrival_mode` (
-  `Arrival_Mode_ID` char(36) NOT NULL DEFAULT (uuid()),
+  `Arrival_Mode_ID` uuid NOT NULL DEFAULT (uuid()),
   `Arrival_Mode_Name` varchar(50) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `bed_assignment` (
-  `Bed_Assignment_ID` char(36) NOT NULL DEFAULT (uuid()),
-  `Admission_ID` char(36) NOT NULL,
-  `Bed_ID` char(36) NOT NULL,
+  `Bed_Assignment_ID` uuid NOT NULL DEFAULT (uuid()),
+  `Admission_ID` uuid NOT NULL,
+  `Bed_ID` uuid NOT NULL,
   `Assignment_Reason` text NOT NULL,
   `Assigned_DateTime` datetime NOT NULL DEFAULT current_timestamp(),
   `Released_DateTime` datetime DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `clinical_notes` (
-  `Clinical_Notes_ID` char(36) NOT NULL DEFAULT (uuid()),
+  `Clinical_Notes_ID` uuid NOT NULL DEFAULT (uuid()),
   `Clinical_Notes` varchar(2000) NOT NULL,
   `Created_DateTime` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `discharge` (
-  `Discharge_ID` char(36) NOT NULL DEFAULT (uuid()),
-  `Admission_ID` char(36) NOT NULL,
-  `Staff_ID` char(36) NOT NULL,
+  `Discharge_ID` uuid NOT NULL DEFAULT (uuid()),
+  `Admission_ID` uuid NOT NULL,
+  `Staff_ID` uuid NOT NULL,
   `Patient_Condition` varchar(255) NOT NULL,
   `Discharge_Status` varchar(50) NOT NULL,
   `Discharge_DateTime` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `emergency_staff` (
-  `Emergency_Staff_ID` char(36) NOT NULL DEFAULT (uuid()),
-  `Emergency_Visit_ID` char(36) NOT NULL,
-  `First_Responder_ID` char(36) NOT NULL
+  `Emergency_Staff_ID` uuid NOT NULL DEFAULT (uuid()),
+  `Emergency_Visit_ID` uuid NOT NULL,
+  `First_Responder_ID` uuid NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `emergency_triage` (
-  `Triage_ID` char(36) NOT NULL DEFAULT (uuid()),
-  `Emergency_Staff_ID` char(36) NOT NULL,
-  `Triage_Level_ID` char(36) NOT NULL,
+  `Triage_ID` uuid NOT NULL DEFAULT (uuid()),
+  `Emergency_Staff_ID` uuid NOT NULL,
+  `Triage_Level_ID` uuid NOT NULL,
   `Triage_note` varchar(500) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `emergency_visit` (
-  `Emergency_Visit_ID` char(36) NOT NULL DEFAULT (uuid()),
-  `Arrival_Mode_ID` char(36) NOT NULL,
-  `Room_ID` char(36) DEFAULT NULL,
-  `Encounter_ID` char(36) NOT NULL,
+  `Emergency_Visit_ID` uuid NOT NULL DEFAULT (uuid()),
+  `Arrival_Mode_ID` uuid NOT NULL,
+  `Room_ID` uuid DEFAULT NULL,
+  `Encounter_ID` uuid NOT NULL,
   `Incident_location` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `first_responders` (
-  `First_Responder_ID` char(36) NOT NULL DEFAULT (uuid()),
-  `Staff_ID` char(36) NOT NULL,
-  `Responder_type_ID` char(36) NOT NULL
+  `First_Responder_ID` uuid NOT NULL DEFAULT (uuid()),
+  `Staff_ID` uuid NOT NULL,
+  `Responder_type_ID` uuid NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `first_responders_type` (
-  `Responder_type_ID` char(36) NOT NULL DEFAULT (uuid()),
+  `Responder_type_ID` uuid NOT NULL DEFAULT (uuid()),
   `Responder_type_name` varchar(100) NOT NULL,
   `Responder_description` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `patient_allergies` (
-  `Allergy_ID` char(36) NOT NULL DEFAULT (uuid()),
-  `Patient_ID` char(36) NOT NULL,
+  `Allergy_ID` uuid NOT NULL DEFAULT (uuid()),
+  `Patient_ID` uuid NOT NULL,
   `Allergy_Note` text DEFAULT NULL,
   `Allergen_Name` varchar(150) NOT NULL,
   `Allergy_Type` varchar(100) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `patient_handover` (
-  `Patient_Handover_ID` char(36) NOT NULL DEFAULT (uuid()),
-  `Emergency_Visit_ID` char(36) NOT NULL,
-  `Handover_From_Staff_ID` char(36) NOT NULL,
-  `Handover_To_Staff_ID` char(36) NOT NULL,
+  `Patient_Handover_ID` uuid NOT NULL DEFAULT (uuid()),
+  `Emergency_Visit_ID` uuid NOT NULL,
+  `Handover_From_Staff_ID` uuid NOT NULL,
+  `Handover_To_Staff_ID` uuid NOT NULL,
   `Handover_Datetime` datetime NOT NULL DEFAULT current_timestamp(),
   `Handover_Reason` text NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `patient_transfer` (
-  `Patient_Transfer_ID` char(36) NOT NULL DEFAULT (uuid()),
-  `Admission_ID` char(36) NOT NULL,
-  `From_Bed_ID` char(36) NOT NULL,
-  `To_Bed_ID` char(36) NOT NULL,
+  `Patient_Transfer_ID` uuid NOT NULL DEFAULT (uuid()),
+  `Admission_ID` uuid NOT NULL,
+  `From_Bed_ID` uuid NOT NULL,
+  `To_Bed_ID` uuid NOT NULL,
   `Transfer_Reason` varchar(255) NOT NULL,
   `Transfer_DateTime` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `triage_level` (
-  `Triage_Level_ID` char(36) NOT NULL DEFAULT (uuid()),
+  `Triage_Level_ID` uuid NOT NULL DEFAULT (uuid()),
   `Triage_Level_Name` varchar(50) NOT NULL,
   `Priority_Level` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `amount_due` (
-  `Amount_Due_ID` char(36) NOT NULL DEFAULT (uuid()),
-  `Invoice_ID` char(36) NOT NULL,
+  `Amount_Due_ID` uuid NOT NULL DEFAULT (uuid()),
+  `Invoice_ID` uuid NOT NULL,
   `Amount_Due` decimal(12,2) NOT NULL,
   `Amount_Due_DateTime` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `attribute_update` (
-  `Attribute_Update_ID` char(36) NOT NULL DEFAULT (uuid()),
-  `Audit_Update_ID` char(36) NOT NULL,
+  `Attribute_Update_ID` uuid NOT NULL DEFAULT (uuid()),
+  `Audit_Update_ID` uuid NOT NULL,
   `Attribute_Name` varchar(50) NOT NULL,
   `Old_Attribute_Value` varchar(2000) DEFAULT NULL,
   `New_Attribute_Value` varchar(2000) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `audit_db_update` (
-  `Audit_Update_ID` char(36) NOT NULL DEFAULT (uuid()),
-  `Audit_ID` char(36) NOT NULL,
+  `Audit_Update_ID` uuid NOT NULL DEFAULT (uuid()),
+  `Audit_ID` uuid NOT NULL,
   `Table_Name` varchar(50) NOT NULL,
-  `Record_ID` char(36) NOT NULL
+  `Record_ID` uuid NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `audit_log` (
-  `Audit_ID` char(36) NOT NULL DEFAULT (uuid()),
-  `User_ID` char(36) DEFAULT NULL,
-  `Action_Type_ID` char(36) NOT NULL,
+  `Audit_ID` uuid NOT NULL DEFAULT (uuid()),
+  `User_ID` uuid DEFAULT NULL,
+  `Action_Type_ID` uuid NOT NULL,
   `Audit_DateTime` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `audit_type` (
-  `Action_Type_ID` char(36) NOT NULL DEFAULT (uuid()),
+  `Action_Type_ID` uuid NOT NULL DEFAULT (uuid()),
   `Action_Type` varchar(50) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `billing_details` (
-  `Billing_ID` char(36) NOT NULL DEFAULT (uuid()),
-  `User_ID` char(36) NOT NULL,
+  `Billing_ID` uuid NOT NULL DEFAULT (uuid()),
+  `User_ID` uuid NOT NULL,
   `Billing_Address` varchar(250) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `card_details` (
-  `Card_ID` char(36) NOT NULL DEFAULT (uuid()),
-  `Billing_ID` char(36) NOT NULL,
+  `Card_ID` uuid NOT NULL DEFAULT (uuid()),
+  `Billing_ID` uuid NOT NULL,
   `Payment_Token` varchar(250) NOT NULL,
   `Last_4_Digits` char(4) NOT NULL,
   `Sort_Code` char(6) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `consent` (
-  `Consent_ID` char(36) NOT NULL DEFAULT (uuid()),
-  `Patient_ID` char(36) NOT NULL,
-  `Consent_Type_ID` char(36) NOT NULL,
+  `Consent_ID` uuid NOT NULL DEFAULT (uuid()),
+  `Patient_ID` uuid NOT NULL,
+  `Consent_Type_ID` uuid NOT NULL,
   `Consent_DateTime` datetime NOT NULL DEFAULT current_timestamp(),
   `Consent_Withdrawal_DateTime` datetime DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `consent_type` (
-  `Consent_Type_ID` char(36) NOT NULL DEFAULT (uuid()),
+  `Consent_Type_ID` uuid NOT NULL DEFAULT (uuid()),
   `Consent_Name` varchar(25) NOT NULL,
   `Consent_Description` varchar(200) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `documents` (
-  `Document_ID` char(36) NOT NULL DEFAULT (uuid()),
-  `File_Storage_ID` char(36) NOT NULL,
+  `Document_ID` uuid NOT NULL DEFAULT (uuid()),
+  `File_Storage_ID` uuid NOT NULL,
   `Document_Name` varchar(250) NOT NULL,
   `Document_Description` varchar(1000) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `file_storage` (
-  `File_Storage_ID` char(36) NOT NULL DEFAULT (uuid()),
-  `User_ID` char(36) DEFAULT NULL,
+  `File_Storage_ID` uuid NOT NULL DEFAULT (uuid()),
+  `User_ID` uuid DEFAULT NULL,
   `File_Type` varchar(10) NOT NULL,
   `File_Size` bigint(10) UNSIGNED NOT NULL,
   `Storage_Key` varchar(1000) NOT NULL,
@@ -395,268 +395,268 @@ CREATE TABLE `file_storage` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `insurance` (
-  `Insurance_ID` char(36) NOT NULL DEFAULT (uuid()),
-  `Billing_ID` char(36) NOT NULL,
-  `Insurance_Company_ID` char(36) NOT NULL,
-  `Insurance_Coverage_ID` char(36) NOT NULL
+  `Insurance_ID` uuid NOT NULL DEFAULT (uuid()),
+  `Billing_ID` uuid NOT NULL,
+  `Insurance_Company_ID` uuid NOT NULL,
+  `Insurance_Coverage_ID` uuid NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `insurance_claim` (
-  `Invoice_Item_ID` char(36) NOT NULL,
-  `Insurance_ID` char(36) NOT NULL
+  `Invoice_Item_ID` uuid NOT NULL,
+  `Insurance_ID` uuid NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `insurance_company` (
-  `Insurance_Company_ID` char(36) NOT NULL DEFAULT (uuid()),
+  `Insurance_Company_ID` uuid NOT NULL DEFAULT (uuid()),
   `Insurance_Company_Name` varchar(150) NOT NULL,
   `Insurance_Company_PhoneNo` char(16) NOT NULL,
   `Insurance_Company_Address` varchar(250) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `insurance_coverage` (
-  `Insurance_Coverage_ID` char(36) NOT NULL DEFAULT (uuid()),
+  `Insurance_Coverage_ID` uuid NOT NULL DEFAULT (uuid()),
   `Coverage_Name` varchar(100) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `inventory` (
-  `Inventory_ID` char(36) NOT NULL DEFAULT (uuid()),
-  `Facility_ID` char(36) NOT NULL,
-  `Product_ID` char(36) NOT NULL,
+  `Inventory_ID` uuid NOT NULL DEFAULT (uuid()),
+  `Facility_ID` uuid NOT NULL,
+  `Product_ID` uuid NOT NULL,
   `Item_Quantity` int(10) UNSIGNED NOT NULL,
   `Exporation_Date` date NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `invoice` (
-  `Invoice_ID` char(36) NOT NULL DEFAULT (uuid()),
-  `Staff_ID` char(36) NOT NULL,
-  `Billing_ID` char(36) NOT NULL,
-  `Facility_ID` char(36) NOT NULL,
-  `Invoice_Status_ID` char(36) NOT NULL,
+  `Invoice_ID` uuid NOT NULL DEFAULT (uuid()),
+  `Staff_ID` uuid NOT NULL,
+  `Billing_ID` uuid NOT NULL,
+  `Facility_ID` uuid NOT NULL,
+  `Invoice_Status_ID` uuid NOT NULL,
   `Invoice_Description` varchar(1000) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `invoice_attachment` (
-  `Document_ID` char(36) NOT NULL,
-  `Invoice_ID` char(36) NOT NULL
+  `Document_ID` uuid NOT NULL,
+  `Invoice_ID` uuid NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `invoice_item` (
-  `Invoice_Item_ID` char(36) NOT NULL DEFAULT (uuid()),
-  `Invoice_ID` char(36) NOT NULL,
+  `Invoice_Item_ID` uuid NOT NULL DEFAULT (uuid()),
+  `Invoice_ID` uuid NOT NULL,
   `Invoice_Item_Total` decimal(12,2) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `invoice_status` (
-  `Invoice_Status_ID` char(36) NOT NULL DEFAULT (uuid()),
+  `Invoice_Status_ID` uuid NOT NULL DEFAULT (uuid()),
   `Invoice_Status` varchar(50) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `order_invoice` (
-  `Invoice_Item_ID` char(36) NOT NULL,
-  `Order_ID` char(36) NOT NULL
+  `Invoice_Item_ID` uuid NOT NULL,
+  `Order_ID` uuid NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `privacy_preference` (
-  `Privacy_ID` char(36) NOT NULL DEFAULT (uuid()),
-  `User_ID` char(36) NOT NULL,
-  `Privacy_Preference_Type_ID` char(36) NOT NULL,
+  `Privacy_ID` uuid NOT NULL DEFAULT (uuid()),
+  `User_ID` uuid NOT NULL,
+  `Privacy_Preference_Type_ID` uuid NOT NULL,
   `Updated_At_DateTime` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `privacy_preference_type` (
-  `Privacy_Preference_Type_ID` char(36) NOT NULL DEFAULT (uuid()),
+  `Privacy_Preference_Type_ID` uuid NOT NULL DEFAULT (uuid()),
   `Privacy_Preference_Type` varchar(25) NOT NULL,
   `Preference Description` varchar(200) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `procurement` (
-  `Invoice_Item_ID` char(36) NOT NULL,
-  `Supplier_Product_ID` char(36) NOT NULL,
-  `Procurement_Status_ID` char(36) NOT NULL,
+  `Invoice_Item_ID` uuid NOT NULL,
+  `Supplier_Product_ID` uuid NOT NULL,
+  `Procurement_Status_ID` uuid NOT NULL,
   `Purchase_Quantity` int(10) UNSIGNED NOT NULL,
   `Expected_Delivery_DateTime` datetime DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `procurement_status_type` (
-  `Procurement_Status_ID` char(36) NOT NULL DEFAULT (uuid()),
+  `Procurement_Status_ID` uuid NOT NULL DEFAULT (uuid()),
   `Procurement_Status_Type` varchar(50) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `product` (
-  `Product_ID` char(36) NOT NULL DEFAULT (uuid()),
-  `Storage_Type_ID` char(36) NOT NULL,
+  `Product_ID` uuid NOT NULL DEFAULT (uuid()),
+  `Storage_Type_ID` uuid NOT NULL,
   `Product_Name` varchar(150) NOT NULL,
   `Product_Details` varchar(1000) NOT NULL,
   `Storage_Conditions` varchar(500) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `storage_type` (
-  `Storage_Type_ID` char(36) NOT NULL DEFAULT (uuid()),
+  `Storage_Type_ID` uuid NOT NULL DEFAULT (uuid()),
   `Storage_Type` varchar(50) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `supplier` (
-  `Supplier_ID` char(36) NOT NULL DEFAULT (uuid()),
-  `Card_ID` char(36) DEFAULT NULL,
+  `Supplier_ID` uuid NOT NULL DEFAULT (uuid()),
+  `Card_ID` uuid DEFAULT NULL,
   `Supplier_Name` varchar(150) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `supplier_product` (
-  `Supplier_Product_ID` char(36) NOT NULL DEFAULT (uuid()),
-  `Supplier_ID` char(36) NOT NULL,
-  `Product_ID` char(36) NOT NULL
+  `Supplier_Product_ID` uuid NOT NULL DEFAULT (uuid()),
+  `Supplier_ID` uuid NOT NULL,
+  `Product_ID` uuid NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `anaesthesia_type` (
-  `Anaesthesia_Type_ID` char(36) NOT NULL DEFAULT (uuid()),
+  `Anaesthesia_Type_ID` uuid NOT NULL DEFAULT (uuid()),
   `Anaesthesia_Type` varchar(100) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `appointment` (
-  `Appointment_ID` char(36) NOT NULL DEFAULT (uuid()),
-  `Patient_ID` char(36) NOT NULL,
-  `Staff_ID` char(36) NOT NULL,
-  `Clinic_ID` char(36) NOT NULL,
-  `Referral_ID` char(36) DEFAULT NULL,
+  `Appointment_ID` uuid NOT NULL DEFAULT (uuid()),
+  `Patient_ID` uuid NOT NULL,
+  `Staff_ID` uuid NOT NULL,
+  `Clinic_ID` uuid NOT NULL,
+  `Referral_ID` uuid DEFAULT NULL,
   `Scheduled_Start_DateTime` datetime NOT NULL,
   `Scheduled_End_DateTime` datetime NOT NULL,
-  `Appointment_Type_ID` char(36) NOT NULL,
+  `Appointment_Type_ID` uuid NOT NULL,
   `Appointment_Reason` text DEFAULT NULL,
-  `Appointment_Status_ID` char(36) NOT NULL,
-  `Appointment_Priority_ID` char(36) NOT NULL,
+  `Appointment_Status_ID` uuid NOT NULL,
+  `Appointment_Priority_ID` uuid NOT NULL,
   `Created_DateTime` datetime NOT NULL DEFAULT current_timestamp(),
   `Updated_DateTime` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `appointment_priority` (
-  `Appointment_Priority_ID` char(36) NOT NULL DEFAULT (uuid()),
+  `Appointment_Priority_ID` uuid NOT NULL DEFAULT (uuid()),
   `Appointment_Priority` varchar(50) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `appointment_status` (
-  `Appointment_Status_ID` char(36) NOT NULL DEFAULT (uuid()),
+  `Appointment_Status_ID` uuid NOT NULL DEFAULT (uuid()),
   `Appointment_Status` varchar(50) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `appointment_type` (
-  `Appointment_Type_ID` char(36) NOT NULL DEFAULT (uuid()),
+  `Appointment_Type_ID` uuid NOT NULL DEFAULT (uuid()),
   `Appointment_Type` varchar(100) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `availability_type` (
-  `Availability_Type_ID` char(36) NOT NULL DEFAULT (uuid()),
+  `Availability_Type_ID` uuid NOT NULL DEFAULT (uuid()),
   `Availability_Type` varchar(50) NOT NULL,
   `Type_Description` text DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `bed` (
-  `Bed_ID` char(36) NOT NULL DEFAULT (uuid()),
+  `Bed_ID` uuid NOT NULL DEFAULT (uuid()),
   `Bed_Number` varchar(20) NOT NULL,
-  `Room_ID` char(36) NOT NULL,
-  `Bed_Availability_Status` char(36) NOT NULL
+  `Room_ID` uuid NOT NULL,
+  `Bed_Availability_Status_ID` uuid NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `bed_availability_status` (
-  `Bed_Availability_Status_ID` char(36) NOT NULL DEFAULT (uuid()),
+  `Bed_Availability_Status_ID` uuid NOT NULL DEFAULT (uuid()),
   `Availability_Status` varchar(50) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `building` (
-  `Building_ID` char(36) NOT NULL DEFAULT (uuid()),
+  `Building_ID` uuid NOT NULL DEFAULT (uuid()),
   `Building_Name` varchar(100) NOT NULL,
-  `Facility_ID` char(36) NOT NULL,
+  `Facility_ID` uuid NOT NULL,
   `Building_Location` varchar(150) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `cancellation` (
-  `Cancellation_ID` char(36) NOT NULL DEFAULT (uuid()),
-  `Appointment_ID` char(36) NOT NULL,
-  `Staff_ID` char(36) NOT NULL,
-  `Cancellation_Reason_ID` char(36) NOT NULL,
+  `Cancellation_ID` uuid NOT NULL DEFAULT (uuid()),
+  `Appointment_ID` uuid NOT NULL,
+  `Staff_ID` uuid NOT NULL,
+  `Cancellation_Reason_ID` uuid NOT NULL,
   `Cancelled_DateTime` datetime NOT NULL DEFAULT current_timestamp(),
   `Cancellation_Notes` text DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `cancellation_reason` (
-  `Cancellation_Reason_ID` char(36) NOT NULL DEFAULT (uuid()),
+  `Cancellation_Reason_ID` uuid NOT NULL DEFAULT (uuid()),
   `Cancellation_Reason` varchar(150) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `check_in` (
-  `Check_In_ID` char(36) NOT NULL DEFAULT (uuid()),
-  `Appointment_ID` char(36) NOT NULL,
-  `Staff_ID` char(36) DEFAULT NULL,
-  `Check_In_Type_ID` char(36) NOT NULL,
+  `Check_In_ID` uuid NOT NULL DEFAULT (uuid()),
+  `Appointment_ID` uuid NOT NULL,
+  `Staff_ID` uuid DEFAULT NULL,
+  `Check_In_Type_ID` uuid NOT NULL,
   `Checked_In_DateTime` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `check_in_type` (
-  `Check_In_Type_ID` char(36) NOT NULL DEFAULT (uuid()),
+  `Check_In_Type_ID` uuid NOT NULL DEFAULT (uuid()),
   `Check_In_Type` varchar(50) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `clinic` (
-  `Clinic_ID` char(36) NOT NULL DEFAULT (uuid()),
-  `Department_ID` char(36) NOT NULL,
+  `Clinic_ID` uuid NOT NULL DEFAULT (uuid()),
+  `Department_ID` uuid NOT NULL,
   `Clinic_Name` varchar(100) NOT NULL,
-  `Clinic_Type_ID` char(36) NOT NULL,
-  `Floor_ID` char(36) NOT NULL,
+  `Clinic_Type_ID` uuid NOT NULL,
+  `Floor_ID` uuid NOT NULL,
   `Wing_Section` varchar(100) NOT NULL,
   `Clinic_Phone_Number` varchar(20) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `clinical_assessment` (
-  `Clinical_Assessment_ID` char(36) NOT NULL DEFAULT (uuid()),
-  `Encounter_ID` char(36) NOT NULL,
-  `Clinical_Notes_ID` char(36) NOT NULL,
-  `Staff_ID` char(36) NOT NULL,
+  `Clinical_Assessment_ID` uuid NOT NULL DEFAULT (uuid()),
+  `Encounter_ID` uuid NOT NULL,
+  `Clinical_Notes_ID` uuid NOT NULL,
+  `Staff_ID` uuid NOT NULL,
   `Assessed_DateTime` datetime NOT NULL DEFAULT current_timestamp(),
   `Updated_DateTime` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `clinic_type` (
-  `Clinic_Type_ID` char(36) NOT NULL DEFAULT (uuid()),
+  `Clinic_Type_ID` uuid NOT NULL DEFAULT (uuid()),
   `Clinic_Type` varchar(100) NOT NULL,
   `Clinic_Type_Description` text DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `coding_system` (
-  `Coding_System_ID` char(36) NOT NULL DEFAULT (uuid()),
+  `Coding_System_ID` uuid NOT NULL DEFAULT (uuid()),
   `Coding_System_Name` varchar(50) NOT NULL,
   `Version` varchar(20) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `department` (
-  `Department_ID` char(36) NOT NULL DEFAULT (uuid()),
-  `Facility_ID` char(36) NOT NULL,
+  `Department_ID` uuid NOT NULL DEFAULT (uuid()),
+  `Facility_ID` uuid NOT NULL,
   `Department_Name` varchar(100) NOT NULL,
-  `Speciality_ID` char(36) NOT NULL,
+  `Speciality_ID` uuid NOT NULL,
   `Department_Location` varchar(150) DEFAULT NULL,
   `Department_Phone_Number` varchar(20) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `department_building` (
-  `Department_ID` char(36) NOT NULL,
-  `Building_ID` char(36) NOT NULL
+  `Department_ID` uuid NOT NULL,
+  `Building_ID` uuid NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `diagnosis_code` (
-  `Diagnosis_Code_ID` char(36) NOT NULL DEFAULT (uuid()),
+  `Diagnosis_Code_ID` uuid NOT NULL DEFAULT (uuid()),
   `Diagnosis_Code` varchar(20) NOT NULL,
-  `Coding_System_ID` char(36) NOT NULL,
+  `Coding_System_ID` uuid NOT NULL,
   `Diagnosis_Name` varchar(150) NOT NULL,
   `Diagnosis_Description` text DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `encounter` (
-  `Encounter_ID` char(36) NOT NULL DEFAULT (uuid()),
-  `Patient_ID` char(36) NOT NULL,
-  `Appointment_ID` char(36) DEFAULT NULL,
-  `Clinic_ID` char(36) DEFAULT NULL,
-  `Department_ID` char(36) DEFAULT NULL,
-  `Admission_ID` char(36) DEFAULT NULL,
-  `Encounter_Status_ID` char(36) NOT NULL,
-  `Encounter_Type_ID` char(36) NOT NULL,
+  `Encounter_ID` uuid NOT NULL DEFAULT (uuid()),
+  `Patient_ID` uuid NOT NULL,
+  `Appointment_ID` uuid DEFAULT NULL,
+  `Clinic_ID` uuid DEFAULT NULL,
+  `Department_ID` uuid DEFAULT NULL,
+  `Admission_ID` uuid DEFAULT NULL,
+  `Encounter_Status_ID` uuid NOT NULL,
+  `Encounter_Type_ID` uuid NOT NULL,
   `Visit_Reason` text NOT NULL,
   `Start_DateTime` datetime NOT NULL DEFAULT current_timestamp(),
   `End_DateTime` datetime DEFAULT NULL,
@@ -665,42 +665,42 @@ CREATE TABLE `encounter` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `encounter_diagnosis` (
-  `Encounter_Diagnosis_ID` char(36) NOT NULL DEFAULT (uuid()),
-  `Encounter_ID` char(36) NOT NULL,
-  `Diagnosis_ID` char(36) NOT NULL,
+  `Encounter_Diagnosis_ID` uuid NOT NULL DEFAULT (uuid()),
+  `Encounter_ID` uuid NOT NULL,
+  `Diagnosis_ID` uuid NOT NULL,
   `Diagnosis_Notes` text DEFAULT NULL,
   `Diagnosis_DateTime` datetime NOT NULL DEFAULT current_timestamp(),
   `Updated_DateTime` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `encounter_notes` (
-  `Encounter_Notes_ID` char(36) NOT NULL DEFAULT (uuid()),
-  `Encounter_ID` char(36) NOT NULL,
-  `Note_Type_ID` char(36) NOT NULL,
+  `Encounter_Notes_ID` uuid NOT NULL DEFAULT (uuid()),
+  `Encounter_ID` uuid NOT NULL,
+  `Note_Type_ID` uuid NOT NULL,
   `Notes` text NOT NULL,
-  `Staff_ID` char(36) NOT NULL,
+  `Staff_ID` uuid NOT NULL,
   `Created_DateTime` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `encounter_staff` (
-  `Encounter_Staff_ID` char(36) NOT NULL DEFAULT (uuid()),
-  `Encounter_ID` char(36) NOT NULL,
-  `Staff_ID` char(36) NOT NULL
+  `Encounter_Staff_ID` uuid NOT NULL DEFAULT (uuid()),
+  `Encounter_ID` uuid NOT NULL,
+  `Staff_ID` uuid NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `encounter_status` (
-  `Encounter_Status_ID` char(36) NOT NULL DEFAULT (uuid()),
+  `Encounter_Status_ID` uuid NOT NULL DEFAULT (uuid()),
   `Encounter_Status` varchar(50) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `encounter_type` (
-  `Encounter_Type_ID` char(36) NOT NULL DEFAULT (uuid()),
+  `Encounter_Type_ID` uuid NOT NULL DEFAULT (uuid()),
   `Encounter_Type` varchar(50) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `encounter_vitals` (
-  `Encounter_Vitals_ID` char(36) NOT NULL DEFAULT (uuid()),
-  `Encounter_ID` char(36) NOT NULL,
+  `Encounter_Vitals_ID` uuid NOT NULL DEFAULT (uuid()),
+  `Encounter_ID` uuid NOT NULL,
   `Heart_Rate` int(11) DEFAULT NULL,
   `Systolic_BP` int(11) DEFAULT NULL,
   `Diastolic_BP` int(11) DEFAULT NULL,
@@ -709,14 +709,14 @@ CREATE TABLE `encounter_vitals` (
   `Height` decimal(5,2) DEFAULT NULL,
   `Oxygen_Saturation` int(11) DEFAULT NULL,
   `Breathing_Rate` int(11) DEFAULT NULL,
-  `Staff_ID` char(36) NOT NULL,
+  `Staff_ID` uuid NOT NULL,
   `Recorded_At_DateTime` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `facility` (
-  `Facility_ID` char(36) NOT NULL DEFAULT (uuid()),
+  `Facility_ID` uuid NOT NULL DEFAULT (uuid()),
   `Facility_Name` varchar(150) NOT NULL,
-  `Speciality_ID` char(36) NOT NULL,
+  `Speciality_ID` uuid NOT NULL,
   `Street_Address` varchar(255) NOT NULL,
   `Town_City` varchar(100) NOT NULL,
   `Postcode` varchar(10) NOT NULL,
@@ -724,52 +724,52 @@ CREATE TABLE `facility` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `floor` (
-  `Floor_ID` char(36) NOT NULL DEFAULT (uuid()),
+  `Floor_ID` uuid NOT NULL DEFAULT (uuid()),
   `Floor_Number` int(11) NOT NULL,
-  `Building_ID` char(36) NOT NULL
+  `Building_ID` uuid NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `note_type` (
-  `Note_Type_ID` char(36) NOT NULL DEFAULT (uuid()),
+  `Note_Type_ID` uuid NOT NULL DEFAULT (uuid()),
   `Note_Type` varchar(100) NOT NULL,
   `Note_Type_Description` text DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `procedure_cancellation` (
-  `Procedure_Cancellation_ID` char(36) NOT NULL DEFAULT (uuid()),
-  `Order_ID` char(36) NOT NULL,
-  `Cancellation_Reason_ID` char(36) NOT NULL,
-  `Staff_ID` char(36) NOT NULL,
+  `Procedure_Cancellation_ID` uuid NOT NULL DEFAULT (uuid()),
+  `Order_ID` uuid NOT NULL,
+  `Cancellation_Reason_ID` uuid NOT NULL,
+  `Staff_ID` uuid NOT NULL,
   `Cancelled_DateTime` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `procedure_code` (
-  `Procedure_Code_ID` char(36) NOT NULL DEFAULT (uuid()),
+  `Procedure_Code_ID` uuid NOT NULL DEFAULT (uuid()),
   `Procedure_Code` varchar(20) NOT NULL,
-  `Coding_System_ID` char(36) NOT NULL,
-  `Procedure_Complexity_ID` char(36) NOT NULL,
+  `Coding_System_ID` uuid NOT NULL,
+  `Procedure_Complexity_ID` uuid NOT NULL,
   `Procedure_Name` varchar(150) NOT NULL,
   `Procedure_Description` text DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `procedure_complexity` (
-  `Procedure_Complexity_ID` char(36) NOT NULL DEFAULT (uuid()),
+  `Procedure_Complexity_ID` uuid NOT NULL DEFAULT (uuid()),
   `Complexity_Type` varchar(50) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `procedure_equipment_items` (
-  `Procedure_Equipment_ID` char(36) NOT NULL DEFAULT (uuid()),
-  `Order_ID` char(36) NOT NULL,
-  `Inventory_ID` char(36) NOT NULL,
+  `Procedure_Equipment_ID` uuid NOT NULL DEFAULT (uuid()),
+  `Order_ID` uuid NOT NULL,
+  `Inventory_ID` uuid NOT NULL,
   `Quantity_Used` int(11) NOT NULL DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `procedure_order` (
-  `Order_ID` char(36) NOT NULL,
-  `Procedure_Code_ID` char(36) NOT NULL,
-  `Room_ID` char(36) DEFAULT NULL,
-  `Procedure_Status_ID` char(36) NOT NULL,
-  `Anaesthesia_Type_ID` char(36) DEFAULT NULL,
+  `Order_ID` uuid NOT NULL,
+  `Procedure_Code_ID` uuid NOT NULL,
+  `Room_ID` uuid DEFAULT NULL,
+  `Procedure_Status_ID` uuid NOT NULL,
+  `Anaesthesia_Type_ID` uuid DEFAULT NULL,
   `Scheduled_Start_DateTime` datetime NOT NULL,
   `Scheduled_End_DateTime` datetime NOT NULL,
   `Actual_Start_DateTime` datetime DEFAULT NULL,
@@ -778,47 +778,47 @@ CREATE TABLE `procedure_order` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `procedure_staff` (
-  `Procedure_Staff_ID` char(36) NOT NULL DEFAULT (uuid()),
-  `Order_ID` char(36) NOT NULL,
-  `Staff_ID` char(36) NOT NULL,
-  `Procedure_Staff_Role_ID` char(36) NOT NULL
+  `Procedure_Staff_ID` uuid NOT NULL DEFAULT (uuid()),
+  `Order_ID` uuid NOT NULL,
+  `Staff_ID` uuid NOT NULL,
+  `Procedure_Staff_Role_ID` uuid NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `procedure_staff_role` (
-  `Procedure_Staff_Role_ID` char(36) NOT NULL DEFAULT (uuid()),
+  `Procedure_Staff_Role_ID` uuid NOT NULL DEFAULT (uuid()),
   `Procedure_Staff_Role` varchar(100) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `procedure_status` (
-  `Procedure_Status_ID` char(36) NOT NULL DEFAULT (uuid()),
+  `Procedure_Status_ID` uuid NOT NULL DEFAULT (uuid()),
   `Procedure_Status` varchar(100) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `room` (
-  `Room_ID` char(36) NOT NULL DEFAULT (uuid()),
+  `Room_ID` uuid NOT NULL DEFAULT (uuid()),
   `Room_Number` varchar(20) NOT NULL,
-  `Room_Type_ID` char(36) NOT NULL,
-  `Ward_ID` char(36) DEFAULT NULL,
-  `Department_ID` char(36) DEFAULT NULL,
-  `Floor_ID` char(36) NOT NULL
+  `Room_Type_ID` uuid NOT NULL,
+  `Ward_ID` uuid DEFAULT NULL,
+  `Department_ID` uuid DEFAULT NULL,
+  `Floor_ID` uuid NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `room_type` (
-  `Room_Type_ID` char(36) NOT NULL DEFAULT (uuid()),
+  `Room_Type_ID` uuid NOT NULL DEFAULT (uuid()),
   `Room_Type` varchar(100) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `speciality` (
-  `Speciality_ID` char(36) NOT NULL DEFAULT (uuid()),
+  `Speciality_ID` uuid NOT NULL DEFAULT (uuid()),
   `Speciality` varchar(100) NOT NULL,
   `Speciality_Description` text DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `staff_availability` (
-  `Staff_Availability_ID` char(36) NOT NULL DEFAULT (uuid()),
-  `Staff_ID` char(36) NOT NULL,
-  `Department_ID` char(36) NOT NULL,
-  `Availability_Type_ID` char(36) NOT NULL,
+  `Staff_Availability_ID` uuid NOT NULL DEFAULT (uuid()),
+  `Staff_ID` uuid NOT NULL,
+  `Department_ID` uuid NOT NULL,
+  `Availability_Type_ID` uuid NOT NULL,
   `Day_Of_Week` varchar(15) NOT NULL,
   `Start_Of_Availability_Time` time NOT NULL,
   `End_Of_Availability_Time` time NOT NULL,
@@ -827,15 +827,15 @@ CREATE TABLE `staff_availability` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `ward` (
-  `Ward_ID` char(36) NOT NULL DEFAULT (uuid()),
+  `Ward_ID` uuid NOT NULL DEFAULT (uuid()),
   `Ward_Name` varchar(100) NOT NULL,
-  `Floor_ID` char(36) NOT NULL,
+  `Floor_ID` uuid NOT NULL,
   `Wing_Section` varchar(100) NOT NULL,
-  `Ward_Type_ID` char(36) NOT NULL
+  `Ward_Type_ID` uuid NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `ward_type` (
-  `Ward_Type_ID` char(36) NOT NULL DEFAULT (uuid()),
+  `Ward_Type_ID` uuid NOT NULL DEFAULT (uuid()),
   `Ward_Type` varchar(100) NOT NULL,
   `Ward_Type_Description` text DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -1714,6 +1714,36 @@ ALTER TABLE `ward`
   ADD CONSTRAINT `ward_ibfk_1` FOREIGN KEY (`Floor_ID`) REFERENCES `floor` (`Floor_ID`) ON UPDATE CASCADE,
   ADD CONSTRAINT `ward_ibfk_2` FOREIGN KEY (`Ward_Type_ID`) REFERENCES `ward_type` (`Ward_Type_ID`) ON UPDATE CASCADE;
 
+ALTER TABLE `room`
+  ADD CONSTRAINT `check_room_owner` CHECK (`Ward_ID` IS NULL OR `Department_ID` IS NULL);
+
+ALTER TABLE `appointment`
+  ADD CONSTRAINT `check_appt_times` CHECK (`Scheduled_End_DateTime` > `Scheduled_Start_DateTime`);
+
+ALTER TABLE `staff_availability`
+  ADD CONSTRAINT `check_avail_day` CHECK (`Day_Of_Week` IN ('Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday')),
+  ADD CONSTRAINT `check_avail_times` CHECK (`End_Of_Availability_Time` > `Start_Of_Availability_Time`);
+
+ALTER TABLE `encounter`
+  ADD CONSTRAINT `check_encounter_location` CHECK ((`Clinic_ID` IS NULL) <> (`Department_ID` IS NULL)),
+  ADD CONSTRAINT `check_encounter_times` CHECK (`End_DateTime` IS NULL OR `End_DateTime` >= `Start_DateTime`);
+
+ALTER TABLE `encounter_vitals`
+  ADD CONSTRAINT `check_hr` CHECK (`Heart_Rate` BETWEEN 20 AND 300),
+  ADD CONSTRAINT `check_sbp` CHECK (`Systolic_BP` BETWEEN 40 AND 300),
+  ADD CONSTRAINT `check_dbp` CHECK (`Diastolic_BP` BETWEEN 20 AND 200),
+  ADD CONSTRAINT `check_temp` CHECK (`Temperature` BETWEEN 30.0 AND 45.0),
+  ADD CONSTRAINT `check_weight` CHECK (`Weight` > 0 AND `Weight` < 500),
+  ADD CONSTRAINT `check_height` CHECK (`Height` > 0 AND `Height` < 300),
+  ADD CONSTRAINT `check_spo2` CHECK (`Oxygen_Saturation` BETWEEN 50 AND 100),
+  ADD CONSTRAINT `check_br` CHECK (`Breathing_Rate` BETWEEN 4 AND 80);
+
+ALTER TABLE `procedure_order`
+  ADD CONSTRAINT `check_proc_sched` CHECK (`Scheduled_End_DateTime` > `Scheduled_Start_DateTime`),
+  ADD CONSTRAINT `check_proc_actual` CHECK (`Actual_End_DateTime` IS NULL OR `Actual_End_DateTime` >= `Actual_Start_DateTime`);
+
+ALTER TABLE `procedure_equipment_items`
+  ADD CONSTRAINT `check_quantity_used` CHECK (`Quantity_Used` > 0);
 
 -- TRIGGERS
 
