@@ -95,20 +95,6 @@ CREATE TABLE `bed_assignment` (
   `Released_DateTime` datetime DEFAULT NULL
 ) ;
 
--- --------------------------------------------------------
-
---
--- Table structure for table `clinical_assessment`
---
-
-CREATE TABLE `clinical_assessment` (
-  `Clinical_Assessment_ID` uuid NOT NULL DEFAULT uuid(),
-  `Encounter_ID` uuid NOT NULL,
-  `Clinical_Notes_ID` uuid NOT NULL,
-  `Staff_ID` uuid NOT NULL,
-  `Assessed_DateTime` datetime NOT NULL DEFAULT current_timestamp(),
-  `Updated_DateTime` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -325,15 +311,6 @@ ALTER TABLE `bed_assignment`
   ADD KEY `fk_bed_assignment_bed` (`Bed_ID`);
 
 --
--- Indexes for table `clinical_assessment`
---
-ALTER TABLE `clinical_assessment`
-  ADD PRIMARY KEY (`Clinical_Assessment_ID`),
-  ADD KEY `Encounter_ID` (`Encounter_ID`),
-  ADD KEY `Clinical_Notes_ID` (`Clinical_Notes_ID`),
-  ADD KEY `Staff_ID` (`Staff_ID`);
-
---
 -- Indexes for table `clinical_notes`
 --
 ALTER TABLE `clinical_notes`
@@ -439,13 +416,6 @@ ALTER TABLE `bed_assignment`
   ADD CONSTRAINT `fk_bed_assignment_admission` FOREIGN KEY (`Admission_ID`) REFERENCES `admission` (`Admission_ID`) ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_bed_assignment_bed` FOREIGN KEY (`Bed_ID`) REFERENCES `bed` (`Bed_ID`) ON UPDATE CASCADE;
 
---
--- Constraints for table `clinical_assessment`
---
-ALTER TABLE `clinical_assessment`
-  ADD CONSTRAINT `clinical_assessment_ibfk_1` FOREIGN KEY (`Encounter_ID`) REFERENCES `encounter` (`Encounter_ID`) ON UPDATE CASCADE,
-  ADD CONSTRAINT `fk_assessment_clinical_notes` FOREIGN KEY (`Clinical_Notes_ID`) REFERENCES `clinical_notes` (`Clinical_Notes_ID`) ON UPDATE CASCADE,
-  ADD CONSTRAINT `fk_assessment_staff` FOREIGN KEY (`Staff_ID`) REFERENCES `staff_master_record` (`Staff_ID`) ON UPDATE CASCADE;
 
 --
 -- Constraints for table `discharge`
