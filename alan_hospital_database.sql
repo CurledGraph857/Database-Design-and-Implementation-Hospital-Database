@@ -28,10 +28,10 @@ SET time_zone = "+00:00";
 --
 
 CREATE TABLE `admission` (
-  `Admission_ID` char(36) NOT NULL DEFAULT uuid(),
-  `Bed_ID` char(36) NOT NULL,
-  `Order_ID` char(36) DEFAULT NULL,
-  `Admission_Type_ID` char(36) NOT NULL,
+  `Admission_ID` uuid NOT NULL DEFAULT uuid(),
+  `Bed_ID` uuid NOT NULL,
+  `Order_ID` uuid DEFAULT NULL,
+  `Admission_Type_ID` uuid NOT NULL,
   `Admission_DateTime` datetime NOT NULL DEFAULT current_timestamp(),
   `Discharge_DateTime` datetime DEFAULT NULL
 ) ;
@@ -43,7 +43,7 @@ CREATE TABLE `admission` (
 --
 
 CREATE TABLE `admission_type` (
-  `Admission_Type_ID` char(36) NOT NULL DEFAULT uuid(),
+  `Admission_Type_ID` uuid NOT NULL DEFAULT uuid(),
   `Admission_Type` varchar(100) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -65,7 +65,7 @@ INSERT INTO `admission_type` (`Admission_Type_ID`, `Admission_Type`) VALUES
 --
 
 CREATE TABLE `arrival_mode` (
-  `Arrival_Mode_ID` char(36) NOT NULL DEFAULT uuid(),
+  `Arrival_Mode_ID` uuid NOT NULL DEFAULT uuid(),
   `Arrival_Mode_Name` varchar(50) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -87,9 +87,9 @@ INSERT INTO `arrival_mode` (`Arrival_Mode_ID`, `Arrival_Mode_Name`) VALUES
 --
 
 CREATE TABLE `bed_assignment` (
-  `Bed_Assignment_ID` char(36) NOT NULL DEFAULT uuid(),
-  `Admission_ID` char(36) NOT NULL,
-  `Bed_ID` char(36) NOT NULL,
+  `Bed_Assignment_ID` uuid NOT NULL DEFAULT uuid(),
+  `Admission_ID` uuid NOT NULL,
+  `Bed_ID` uuid NOT NULL,
   `Assignment_Reason` text NOT NULL,
   `Assigned_DateTime` datetime NOT NULL DEFAULT current_timestamp(),
   `Released_DateTime` datetime DEFAULT NULL
@@ -102,10 +102,10 @@ CREATE TABLE `bed_assignment` (
 --
 
 CREATE TABLE `clinical_assessment` (
-  `Clinical_Assessment_ID` char(36) NOT NULL DEFAULT uuid(),
-  `Encounter_ID` char(36) NOT NULL,
-  `Clinical_Notes_ID` char(36) NOT NULL,
-  `Staff_ID` char(36) NOT NULL,
+  `Clinical_Assessment_ID` uuid NOT NULL DEFAULT uuid(),
+  `Encounter_ID` uuid NOT NULL,
+  `Clinical_Notes_ID` uuid NOT NULL,
+  `Staff_ID` uuid NOT NULL,
   `Assessed_DateTime` datetime NOT NULL DEFAULT current_timestamp(),
   `Updated_DateTime` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -117,7 +117,7 @@ CREATE TABLE `clinical_assessment` (
 --
 
 CREATE TABLE `clinical_notes` (
-  `Clinical_Notes_ID` char(36) NOT NULL DEFAULT uuid(),
+  `Clinical_Notes_ID` uuid NOT NULL DEFAULT uuid(),
   `Clinical_Notes` varchar(2000) NOT NULL,
   `Created_DateTime` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -138,9 +138,9 @@ INSERT INTO `clinical_notes` (`Clinical_Notes_ID`, `Clinical_Notes`, `Created_Da
 --
 
 CREATE TABLE `discharge` (
-  `Discharge_ID` char(36) NOT NULL DEFAULT uuid(),
-  `Admission_ID` char(36) NOT NULL,
-  `Staff_ID` char(36) NOT NULL,
+  `Discharge_ID` uuid NOT NULL DEFAULT uuid(),
+  `Admission_ID` uuid NOT NULL,
+  `Staff_ID` uuid NOT NULL,
   `Patient_Condition` varchar(255) NOT NULL,
   `Discharge_Status` varchar(50) NOT NULL,
   `Discharge_DateTime` datetime NOT NULL DEFAULT current_timestamp()
@@ -153,9 +153,9 @@ CREATE TABLE `discharge` (
 --
 
 CREATE TABLE `emergency_staff` (
-  `Emergency_Staff_ID` char(36) NOT NULL DEFAULT uuid(),
-  `Emergency_Visit_ID` char(36) NOT NULL,
-  `First_Responder_ID` char(36) NOT NULL
+  `Emergency_Staff_ID` uuid NOT NULL DEFAULT uuid(),
+  `Emergency_Visit_ID` uuid NOT NULL,
+  `First_Responder_ID` uuid NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -165,9 +165,9 @@ CREATE TABLE `emergency_staff` (
 --
 
 CREATE TABLE `emergency_triage` (
-  `Triage_ID` char(36) NOT NULL DEFAULT uuid(),
-  `Emergency_Staff_ID` char(36) NOT NULL,
-  `Triage_Level_ID` char(36) NOT NULL,
+  `Triage_ID` uuid NOT NULL DEFAULT uuid(),
+  `Emergency_Staff_ID` uuid NOT NULL,
+  `Triage_Level_ID` uuid NOT NULL,
   `Triage_note` varchar(500) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -178,10 +178,10 @@ CREATE TABLE `emergency_triage` (
 --
 
 CREATE TABLE `emergency_visit` (
-  `Emergency_Visit_ID` char(36) NOT NULL DEFAULT uuid(),
-  `Arrival_Mode_ID` char(36) NOT NULL,
-  `Room_ID` char(36) DEFAULT NULL,
-  `Encounter_ID` char(36) NOT NULL,
+  `Emergency_Visit_ID` uuid NOT NULL DEFAULT uuid(),
+  `Arrival_Mode_ID` uuid NOT NULL,
+  `Room_ID` uuid DEFAULT NULL,
+  `Encounter_ID` uuid NOT NULL,
   `Incident_location` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -192,9 +192,9 @@ CREATE TABLE `emergency_visit` (
 --
 
 CREATE TABLE `first_responders` (
-  `First_Responder_ID` char(36) NOT NULL DEFAULT uuid(),
-  `Staff_ID` char(36) NOT NULL,
-  `Responder_type_ID` char(36) NOT NULL
+  `First_Responder_ID` uuid NOT NULL DEFAULT uuid(),
+  `Staff_ID` uuid NOT NULL,
+  `Responder_type_ID` uuid NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -204,7 +204,7 @@ CREATE TABLE `first_responders` (
 --
 
 CREATE TABLE `first_responders_type` (
-  `Responder_type_ID` char(36) NOT NULL DEFAULT uuid(),
+  `Responder_type_ID` uuid NOT NULL DEFAULT uuid(),
   `Responder_type_name` varchar(100) NOT NULL,
   `Responder_description` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -229,8 +229,8 @@ INSERT INTO `first_responders_type` (`Responder_type_ID`, `Responder_type_name`,
 --
 
 CREATE TABLE `patient_allergies` (
-  `Allergy_ID` char(36) NOT NULL DEFAULT uuid(),
-  `Patient_ID` char(36) NOT NULL,
+  `Allergy_ID` uuid NOT NULL DEFAULT uuid(),
+  `Patient_ID` uuid NOT NULL,
   `Allergy_Note` text DEFAULT NULL,
   `Allergen_Name` varchar(150) NOT NULL,
   `Allergy_Type` varchar(100) NOT NULL
@@ -243,10 +243,10 @@ CREATE TABLE `patient_allergies` (
 --
 
 CREATE TABLE `patient_handover` (
-  `Patient_Handover_ID` char(36) NOT NULL DEFAULT uuid(),
-  `Emergency_Visit_ID` char(36) NOT NULL,
-  `Handover_From_Staff_ID` char(36) NOT NULL,
-  `Handover_To_Staff_ID` char(36) NOT NULL,
+  `Patient_Handover_ID` uuid NOT NULL DEFAULT uuid(),
+  `Emergency_Visit_ID` uuid NOT NULL,
+  `Handover_From_Staff_ID` uuid NOT NULL,
+  `Handover_To_Staff_ID` uuid NOT NULL,
   `Handover_Datetime` datetime NOT NULL DEFAULT current_timestamp(),
   `Handover_Reason` text NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -258,10 +258,10 @@ CREATE TABLE `patient_handover` (
 --
 
 CREATE TABLE `patient_transfer` (
-  `Patient_Transfer_ID` char(36) NOT NULL DEFAULT uuid(),
-  `Admission_ID` char(36) NOT NULL,
-  `From_Bed_ID` char(36) NOT NULL,
-  `To_Bed_ID` char(36) NOT NULL,
+  `Patient_Transfer_ID` uuid NOT NULL DEFAULT uuid(),
+  `Admission_ID` uuid NOT NULL,
+  `From_Bed_ID` uuid NOT NULL,
+  `To_Bed_ID` uuid NOT NULL,
   `Transfer_Reason` varchar(255) NOT NULL,
   `Transfer_DateTime` datetime NOT NULL DEFAULT current_timestamp()
 ) ;
@@ -273,7 +273,7 @@ CREATE TABLE `patient_transfer` (
 --
 
 CREATE TABLE `triage_level` (
-  `Triage_Level_ID` char(36) NOT NULL DEFAULT uuid(),
+  `Triage_Level_ID` uuid NOT NULL DEFAULT uuid(),
   `Triage_Level_Name` varchar(50) NOT NULL,
   `Priority_Level` int(11) NOT NULL
 ) ;
