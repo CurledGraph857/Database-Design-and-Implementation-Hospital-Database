@@ -565,7 +565,7 @@ CREATE TABLE `building` (
   `Building_ID` uuid NOT NULL DEFAULT (uuid()),
   `Building_Name` varchar(100) NOT NULL,
   `Facility_ID` uuid NOT NULL,
-  `Building_Location` varchar(150) NOT NULL
+  `Building_Location` varchar(150) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `cancellation` (
