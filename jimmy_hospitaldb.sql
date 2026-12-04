@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 04, 2026 at 05:28 PM
+-- Generation Time: Dec 04, 2026 at 05:39 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -50,7 +50,7 @@ CREATE TABLE `diagnosis_procedures` (
   `Procedure_Due` datetime DEFAULT NULL,
   `Completed_Date` datetime DEFAULT NULL,
   `Status` varchar(20) NOT NULL DEFAULT 'Pending',
-  `Description` varchar(1000) DEFAULT NULL
+  `Description` text DEFAULT NULL
 ) ;
 
 -- --------------------------------------------------------
@@ -70,7 +70,7 @@ CREATE TABLE `medication_order` (
   `Pharmacy_ID` char(36) NOT NULL,
   `Expiration_Date` datetime DEFAULT NULL,
   `Status` varchar(20) NOT NULL DEFAULT 'Pending',
-  `Dosage_Instructions` varchar(500) NOT NULL,
+  `Dosage_Instructions` text NOT NULL,
   `Quantity_Dispensed` int(11) NOT NULL DEFAULT 0,
   `Days_Supply` int(11) NOT NULL,
   `Refills_Remaining` int(11) NOT NULL DEFAULT 0
@@ -89,7 +89,7 @@ CREATE TABLE `orders` (
   `Encounter_ID` char(36) NOT NULL,
   `Staff_ID` char(36) NOT NULL,
   `Order_Datetime` datetime NOT NULL,
-  `Instructions` varchar(200) DEFAULT NULL,
+  `Instructions` text DEFAULT NULL,
   `Created_At` datetime NOT NULL DEFAULT current_timestamp(),
   `Updated_At` datetime DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
@@ -155,7 +155,7 @@ CREATE TABLE `priority` (
 CREATE TABLE `severity_type` (
   `Severity_Type_ID` char(36) NOT NULL,
   `Severity_Type` varchar(20) NOT NULL,
-  `Description` varchar(100) DEFAULT NULL
+  `Description` text DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
