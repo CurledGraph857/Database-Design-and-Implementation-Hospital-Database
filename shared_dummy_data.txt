@@ -235,3 +235,67 @@ INSERT IGNORE INTO audit_db_update (Audit_Update_ID, Audit_ID, Table_Name, Recor
 INSERT IGNORE INTO attribute_update (Attribute_Update_ID, Audit_Update_ID, Attribute_Name, Old_Attribute_Value, New_Attribute_Value) VALUES
 ('f1f1f1f1-f1f1-4f1f-8f1f-f1f1f1f1f131', 'f1f1f1f1-f1f1-4f1f-8f1f-f1f1f1f1f121', 'Diagnosis_Notes', 'Initial chest pain assessment', 'Working diagnosis of stable angina pending angiogram');
 SET FOREIGN_KEY_CHECKS = 1;
+
+
+SET FOREIGN_KEY_CHECKS = 0;
+
+-- =====================================================================
+-- 1. PREREQUISITE CONSENT ROWS (NEEDED BY ORDERS.Consent_ID)
+-- =====================================================================
+INSERT IGNORE INTO `consent_type` (`Consent_Type_ID`, `Consent_Name`, `Consent_Description`) VALUES
+('c1c1c1c1-c1c1-4c1c-8c1c-c1c1c1c1c001', 'Treatment Consent', 'Patient consent for clinical investigations, procedures and medication');
+
+INSERT IGNORE INTO `consent` (`Consent_ID`, `Patient_ID`, `Consent_Type_ID`, `Consent_DateTime`, `Consent_Withdrawal_DateTime`) VALUES
+('c1c1c1c1-c1c1-4c1c-8c1c-c1c1c1c1c101', '99999999-9999-4999-8999-999999999401', 'c1c1c1c1-c1c1-4c1c-8c1c-c1c1c1c1c001', CONCAT(CURDATE(), ' 09:20:00'), NULL),
+('c1c1c1c1-c1c1-4c1c-8c1c-c1c1c1c1c102', '99999999-9999-4999-8999-999999999402', 'c1c1c1c1-c1c1-4c1c-8c1c-c1c1c1c1c001', DATE_SUB(NOW(), INTERVAL 1 DAY), NULL);
+
+-- =====================================================================
+-- 2. PRIORITY & ORDERS (MATCHES procedure_order.Order_ID & laboratory_order.Order_ID)
+-- =====================================================================
+INSERT IGNORE INTO `priority` (`Priority`, `Priority_Type`, `Description`) VALUES
+('70707070-7070-4707-8707-707070707001', 'High', 'Urgent surgical or acute clinical requirement'),
+('70707070-7070-4707-8707-707070707002', 'Routine', 'Standard outpatient investigation or planned procedure');
+
+INSERT IGNORE INTO `orders` (`Order_ID`, `Priority`, `Consent_ID`, `Encounter_ID`, `Staff_ID`, `Order_Datetime`, `Instructions`) VALUES
+('55555555-5555-4555-8555-555555555001', '70707070-7070-4707-8707-707070707001', 'c1c1c1c1-c1c1-4c1c-8c1c-c1c1c1c1c102', '33333333-3333-4333-8333-333333333202', '88888888-8888-4888-8888-888888888002', DATE_SUB(NOW(), INTERVAL 1 DAY), 'Prep patient for emergency laparoscopic appendicectomy in OT-01'),
+('55555555-5555-4555-8555-555555555002', '70707070-7070-4707-8707-707070707002', 'c1c1c1c1-c1c1-4c1c-8c1c-c1c1c1c1c101', '33333333-3333-4333-8333-333333333201', '88888888-8888-4888-8888-888888888001', CONCAT(CURDATE(), ' 09:50:00'), 'Schedule elective coronary angioplasty and troponin follow-up'),
+('55555555-5555-4555-8555-555555555003', '70707070-7070-4707-8707-707070707002', 'c1c1c1c1-c1c1-4c1c-8c1c-c1c1c1c1c101', '33333333-3333-4333-8333-333333333201', '88888888-8888-4888-8888-888888888001', CONCAT(CURDATE(), ' 09:55:00'), 'Dispense anti-anginal GTN spray and aspirin from outpatient pharmacy');
+
+-- =====================================================================
+-- 3. PRESCRIPTION, PHARMACY & MEDICATION_ORDER (SUPPORTS BRIEF QUERY #5)
+-- =====================================================================
+INSERT IGNORE INTO `prescription_consumption_time` (`Consuming_Time_ID`, `Consumation_Time_Name`) VALUES
+('71717171-7171-4717-8717-717171717001', 'Morning'),
+('71717171-7171-4717-8717-717171717002', 'As Needed (PRN)');
+
+INSERT IGNORE INTO `prescription` (`Prescription_ID`, `Consuming_Time_ID`, `Medication_Name`, `Dosage`, `Daily_Consumption`) VALUES
+('72727272-7272-4727-8727-727272727001', '71717171-7171-4717-8717-717171717001', 'Aspirin Dispersible', '75mg', 1),
+('72727272-7272-4727-8727-727272727002', '71717171-7171-4717-8717-717171717002', 'Glyceryl Trinitrate (GTN) Spray', '400mcg', 2);
+
+INSERT IGNORE INTO `pharmacy` (`Pharmacy_ID`, `Document_ID`, `Prescription_ID`, `Address`, `Company_Email`, `Company_Phone`) VALUES
+('73737373-7373-4737-8737-737373737001', NULL, '72727272-7272-4727-8727-727272727001', 'Outpatient Concourse, Addenbrooke''s, Cambridge', 'pharmacy.addenbrookes@example.nhs.uk', '+44 1223 245400');
+
+-- Add medication product row in Product table so Medication_Order.Product_ID FK resolves
+INSERT IGNORE INTO `product` (`Product_ID`, `Storage_Type_ID`, `Product_Name`, `Product_Details`, `Storage_Conditions`) VALUES
+('abababab-abab-4bab-8bab-ababababab22', 'abababab-abab-4bab-8bab-ababababab11', 'Aspirin 75mg Dispersible Tablets (28 pack)', 'Antiplatelet therapy for cardiovascular prophylaxis', 'Store below 25C in dry place');
+
+INSERT IGNORE INTO `medication_order` (`Medication_ID`, `Product_ID`, `Order_ID`, `Staff_ID`, `Document_ID`, `Medication`, `Prescription_Date`, `Pharmacy_ID`, `Expiration_Date`, `Status`, `Dosage_Instructions`, `Quantity_Dispensed`, `Days_Supply`, `Refills_Remaining`) VALUES
+('74747474-7474-4747-8747-747474747001', 'abababab-abab-4bab-8bab-ababababab22', '55555555-5555-4555-8555-555555555003', '88888888-8888-4888-8888-888888888001', NULL, 'Aspirin 75mg', CONCAT(CURDATE(), ' 09:55:00'), '73737373-7373-4737-8737-737373737001', DATE_ADD(CURDATE(), INTERVAL 6 MONTH), 'Dispensed', 'Dissolve one 75mg tablet in water each morning after food', 28, 28, 2);
+
+-- =====================================================================
+-- 4. SEVERITY_TYPE, DIAGNOSIS & DIAGNOSIS_PROCEDURES
+-- =====================================================================
+INSERT IGNORE INTO `severity_type` (`Severity_Type_ID`, `Severity_Type`, `Description`) VALUES
+('75757575-7575-4757-8757-757575757001', 'Moderate', 'Requires timely specialist investigation and outpatient follow-up'),
+('75757575-7575-4757-8757-757575757002', 'Severe', 'Requires urgent hospital admission and surgical intervention');
+
+-- Note: Diagnosis_ID 6001 & 6002 match your encounter_diagnosis.Diagnosis_ID rows!
+INSERT IGNORE INTO `diagnosis` (`Diagnosis_ID`, `Patient_ID`, `Staff_ID`, `Diagnosis_Code_ID`, `Diagnosis_Procedures_ID`, `Serverity_Type_ID`) VALUES
+('66666666-6666-4666-8666-666666666001', '99999999-9999-4999-8999-999999999401', '88888888-8888-4888-8888-888888888001', '44444444-4444-4444-8444-444444444111', '76767676-7676-4767-8767-767676767001', '75757575-7575-4757-8757-757575757001'),
+('66666666-6666-4666-8666-666666666002', '99999999-9999-4999-8999-999999999402', '88888888-8888-4888-8888-888888888002', '44444444-4444-4444-8444-444444444112', '76767676-7676-4767-8767-767676767002', '75757575-7575-4757-8757-757575757002');
+
+INSERT IGNORE INTO `diagnosis_procedures` (`Diagnosis_Procedures_ID`, `Diagnosis_ID`, `Staff_ID`, `Procedure_Name`, `Procedure_Due`, `Completed_Date`, `Status`, `Description`) VALUES
+('76767676-7676-4767-8767-767676767001', '66666666-6666-4666-8666-666666666001', '88888888-8888-4888-8888-888888888001', '12-Lead Resting ECG & Troponin Assay', CONCAT(CURDATE(), ' 09:45:00'), CONCAT(CURDATE(), ' 09:55:00'), 'Completed', 'Baseline cardiac biomarkers and ECG rhythm check'),
+('76767676-7676-4767-8767-767676767002', '66666666-6666-4666-8666-666666666002', '88888888-8888-4888-8888-888888888002', 'Pre-Operative Full Blood Count & Group/Save', DATE_SUB(NOW(), INTERVAL 1 DAY), DATE_SUB(NOW(), INTERVAL 1 DAY), 'Completed', 'Pre-surgical blood panel prior to laparoscopic appendicectomy');
+
+SET FOREIGN_KEY_CHECKS = 1;
