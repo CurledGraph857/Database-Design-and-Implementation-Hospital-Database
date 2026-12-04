@@ -1,0 +1,237 @@
+SET FOREIGN_KEY_CHECKS = 0;
+
+-- =====================================================================
+-- 1. MODULE A: ORGANISATION, FACILITY, BUILDINGS, FLOORS, WARDS, ROOMS, BEDS
+-- =====================================================================
+INSERT IGNORE INTO `speciality` (`Speciality_ID`, `Speciality`, `Speciality_Description`) VALUES
+('11111111-1111-4111-8111-111111111001', 'Cardiology', 'Diagnosis and treatment of cardiovascular disorders'),
+('11111111-1111-4111-8111-111111111002', 'General Surgery', 'Surgical procedures of the abdomen and soft tissues'),
+('11111111-1111-4111-8111-111111111003', 'Emergency Medicine', 'Acute emergency triage, resuscitation and trauma care');
+
+INSERT IGNORE INTO `facility` (`Facility_ID`, `Facility_Name`, `Speciality_ID`, `Street_Address`, `Town_City`, `Postcode`, `Facility_Phone_Number`) VALUES
+('11111111-1111-4111-8111-111111111101', 'Addenbrooke''s General Hospital', '11111111-1111-4111-8111-111111111001', 'Hills Road', 'Cambridge', 'CB2 0QQ', '+44 1223 245151'),
+('11111111-1111-4111-8111-111111111102', 'Royal Papworth Heart Centre', '11111111-1111-4111-8111-111111111001', 'Papworth Road', 'Cambridge', 'CB2 0AY', '+44 1223 638000');
+
+INSERT IGNORE INTO `building` (`Building_ID`, `Building_Name`, `Facility_ID`, `Building_Location`) VALUES
+('11111111-1111-4111-8111-111111111201', 'Main Outpatient & Clinical Block', '11111111-1111-4111-8111-111111111101', 'North Campus, Hills Road'),
+('11111111-1111-4111-8111-111111111202', 'Surgical & Theatre Pavilion', '11111111-1111-4111-8111-111111111101', 'East Wing, Hills Road');
+
+INSERT IGNORE INTO `floor` (`Floor_ID`, `Floor_Number`, `Building_ID`) VALUES
+('11111111-1111-4111-8111-111111111301', 0, '11111111-1111-4111-8111-111111111201'),
+('11111111-1111-4111-8111-111111111302', 2, '11111111-1111-4111-8111-111111111201'),
+('11111111-1111-4111-8111-111111111303', 1, '11111111-1111-4111-8111-111111111202');
+
+INSERT IGNORE INTO `department` (`Department_ID`, `Facility_ID`, `Department_Name`, `Speciality_ID`, `Department_Location`, `Department_Phone_Number`) VALUES
+('11111111-1111-4111-8111-111111111401', '11111111-1111-4111-8111-111111111101', 'Cardiology Department', '11111111-1111-4111-8111-111111111001', 'Level 2, Main Block', '+44 1223 245201'),
+('11111111-1111-4111-8111-111111111402', '11111111-1111-4111-8111-111111111101', 'General Surgery & Theatres', '11111111-1111-4111-8111-111111111002', 'Level 1, Surgical Pavilion', '+44 1223 245202'),
+('11111111-1111-4111-8111-111111111403', '11111111-1111-4111-8111-111111111101', 'Emergency Department (ED)', '11111111-1111-4111-8111-111111111003', 'Ground Floor, Main Block', '+44 1223 245999');
+
+-- Fires BEFORE INSERT trigger `depart_building_same_facility` (all share Facility 1101)
+INSERT IGNORE INTO `department_building` (`Department_ID`, `Building_ID`) VALUES
+('11111111-1111-4111-8111-111111111401', '11111111-1111-4111-8111-111111111201'),
+('11111111-1111-4111-8111-111111111402', '11111111-1111-4111-8111-111111111202'),
+('11111111-1111-4111-8111-111111111403', '11111111-1111-4111-8111-111111111201');
+
+INSERT IGNORE INTO `ward_type` (`Ward_Type_ID`, `Ward_Type`, `Ward_Type_Description`) VALUES
+('11111111-1111-4111-8111-111111111501', 'Cardiac Care Unit', 'High-dependency inpatient ward for acute cardiac monitoring'),
+('11111111-1111-4111-8111-111111111502', 'Surgical Recovery Ward', 'Post-operative inpatient surgical care ward');
+
+INSERT IGNORE INTO `ward` (`Ward_ID`, `Ward_Name`, `Floor_ID`, `Wing_Section`, `Ward_Type_ID`) VALUES
+('11111111-1111-4111-8111-111111111601', 'Ward K3 - Cardiology', '11111111-1111-4111-8111-111111111302', 'North Wing', '11111111-1111-4111-8111-111111111501'),
+('11111111-1111-4111-8111-111111111602', 'Ward S1 - Surgical', '11111111-1111-4111-8111-111111111303', 'East Wing', '11111111-1111-4111-8111-111111111502');
+
+INSERT IGNORE INTO `room_type` (`Room_Type_ID`, `Room_Type`) VALUES
+('11111111-1111-4111-8111-111111111701', 'Inpatient Bay'),
+('11111111-1111-4111-8111-111111111702', 'Operating Theatre'),
+('11111111-1111-4111-8111-111111111703', 'ED Resus Bay');
+
+INSERT IGNORE INTO `room` (`Room_ID`, `Room_Number`, `Room_Type_ID`, `Ward_ID`, `Department_ID`, `Floor_ID`) VALUES
+('11111111-1111-4111-8111-111111111801', 'K3-01', '11111111-1111-4111-8111-111111111701', '11111111-1111-4111-8111-111111111601', NULL, '11111111-1111-4111-8111-111111111302'),
+('11111111-1111-4111-8111-111111111802', 'S1-04', '11111111-1111-4111-8111-111111111701', '11111111-1111-4111-8111-111111111602', NULL, '11111111-1111-4111-8111-111111111303'),
+('11111111-1111-4111-8111-111111111803', 'OT-01', '11111111-1111-4111-8111-111111111702', NULL, '11111111-1111-4111-8111-111111111402', '11111111-1111-4111-8111-111111111303'),
+('11111111-1111-4111-8111-111111111804', 'ED-R1', '11111111-1111-4111-8111-111111111703', NULL, '11111111-1111-4111-8111-111111111403', '11111111-1111-4111-8111-111111111301');
+
+INSERT IGNORE INTO `bed_availability_status` (`Bed_Availability_Status_ID`, `Availability_Status`) VALUES
+('11111111-1111-4111-8111-111111111901', 'Occupied'),
+('11111111-1111-4111-8111-111111111902', 'Available'),
+('11111111-1111-4111-8111-111111111903', 'Cleaning');
+
+INSERT IGNORE INTO `bed` (`Bed_ID`, `Bed_Number`, `Room_ID`, `Bed_Availability_Status_ID`) VALUES
+('11111111-1111-4111-8111-111111111911', 'Bed A', '11111111-1111-4111-8111-111111111801', '11111111-1111-4111-8111-111111111903'),
+('11111111-1111-4111-8111-111111111912', 'Bed B', '11111111-1111-4111-8111-111111111801', '11111111-1111-4111-8111-111111111902'),
+('11111111-1111-4111-8111-111111111913', 'Bed A', '11111111-1111-4111-8111-111111111802', '11111111-1111-4111-8111-111111111901');
+
+-- =====================================================================
+-- 2. TEAMMATE PARENT RECORDS: USERS, PATIENTS, STAFF, DIAGNOSES
+-- =====================================================================
+INSERT IGNORE INTO `user_sex` (`Sex_ID`, `Sex_Type`) VALUES
+('99999999-9999-4999-8999-999999999001', 'Female'),
+('99999999-9999-4999-8999-999999999002', 'Male');
+
+INSERT IGNORE INTO `phone_number` (`Phone_number_ID`, `User_ID`, `Phone_number`) VALUES
+('99999999-9999-4999-8999-999999999101', '99999999-9999-4999-8999-999999999201', '+44 7700 900111'),
+('99999999-9999-4999-8999-999999999102', '99999999-9999-4999-8999-999999999202', '+44 7700 900222'),
+('99999999-9999-4999-8999-999999999103', '99999999-9999-4999-8999-999999999203', '+44 7700 900333'),
+('99999999-9999-4999-8999-999999999104', '99999999-9999-4999-8999-999999999204', '+44 7700 900444');
+
+INSERT IGNORE INTO `user_details` (`User_ID`, `FirstName`, `MiddleName_ID`, `Surname`, `Sex_ID`, `DOB`, `Phone_Number_ID`) VALUES
+('99999999-9999-4999-8999-999999999201', 'Eleanor', NULL, 'Whitaker', '99999999-9999-4999-8999-999999999001', '1978-04-12', '99999999-9999-4999-8999-999999999101'),
+('99999999-9999-4999-8999-999999999202', 'Marcus', NULL, 'Vance', '99999999-9999-4999-8999-999999999002', '1965-11-03', '99999999-9999-4999-8999-999999999102'),
+('99999999-9999-4999-8999-999999999203', 'Hannah', NULL, 'Sterling', '99999999-9999-4999-8999-999999999001', '1982-08-19', '99999999-9999-4999-8999-999999999103'),
+('99999999-9999-4999-8999-999999999204', 'David', NULL, 'Okafor', '99999999-9999-4999-8999-999999999002', '1985-02-27', '99999999-9999-4999-8999-999999999104');
+
+INSERT IGNORE INTO `user_contact_info` (`User_contact_info_ID`, `User_ID`, `Phone_number_ID`, `Email`) VALUES
+('99999999-9999-4999-8999-999999999301', '99999999-9999-4999-8999-999999999201', '99999999-9999-4999-8999-999999999101', 'eleanor.whitaker@example.co.uk'),
+('99999999-9999-4999-8999-999999999302', '99999999-9999-4999-8999-999999999202', '99999999-9999-4999-8999-999999999102', 'marcus.vance@example.co.uk');
+
+INSERT IGNORE INTO `patient_medical_record` (`Patient_ID`, `MRN`, `User_ID`, `User_contact_info_ID`, `Address`, `Height`) VALUES
+('99999999-9999-4999-8999-999999999401', 'NHS-CAM-100421', '99999999-9999-4999-8999-999999999201', '99999999-9999-4999-8999-999999999301', '24 Mill Road, Cambridge CB1 2AD', 168.500),
+('99999999-9999-4999-8999-999999999402', 'NHS-CAM-100422', '99999999-9999-4999-8999-999999999202', '99999999-9999-4999-8999-999999999302', '18 Trumpington Street, Cambridge CB2 1QA', 179.000);
+
+INSERT IGNORE INTO `staff_master_record` (`Staff_ID`, `User_ID`, `Department_ID`, `Schedule_ID`, `Staff_role`, `Office_number`) VALUES
+('88888888-8888-4888-8888-888888888001', '99999999-9999-4999-8999-999999999203', '11111111-1111-4111-8111-111111111401', '88888888-8888-4888-8888-888888888901', 'Consultant Cardiologist', 204),
+('88888888-8888-4888-8888-888888888002', '99999999-9999-4999-8999-999999999204', '11111111-1111-4111-8111-111111111402', '88888888-8888-4888-8888-888888888902', 'Consultant Surgeon', 112);
+
+INSERT IGNORE INTO `diagnoses_details` (`Diagnoses_ID`, `Patient_ID`, `Condition_description`, `Staff_ID`) VALUES
+('66666666-6666-4666-8666-666666666001', '99999999-9999-4999-8999-999999999401', 'I20.9 - Angina pectoris, unspecified (exertional chest pain)', '88888888-8888-4888-8888-888888888001'),
+('66666666-6666-4666-8666-666666666002', '99999999-9999-4999-8999-999999999402', 'K35.8 - Acute appendicitis, unspecified', '88888888-8888-4888-8888-888888888002');
+
+-- =====================================================================
+-- 3. MODULE D: CLINICS, STAFF AVAILABILITY, APPOINTMENTS, CHECK-IN, CANCELLATION
+-- =====================================================================
+INSERT IGNORE INTO `clinic_type` (`Clinic_Type_ID`, `Clinic_Type`, `Clinic_Type_Description`) VALUES
+('22222222-2222-4222-8222-222222222001', 'Outpatient Cardiology', 'Specialist outpatient consultations and ECG clinics');
+
+INSERT IGNORE INTO `clinic` (`Clinic_ID`, `Department_ID`, `Clinic_Name`, `Clinic_Type_ID`, `Floor_ID`, `Wing_Section`, `Clinic_Phone_Number`) VALUES
+
+('22222222-2222-4222-8222-222222222101', '11111111-1111-4111-8111-111111111401', 'Rapid Access Chest Pain Clinic', '22222222-2222-4222-8222-222222222001', '11111111-1111-4111-8111-111111111302', 'North Wing Suite B', '+44 1223 245310');
+INSERT IGNORE INTO appointment_type (Appointment_Type_ID, Appointment_Type) VALUES
+('22222222-2222-4222-8222-222222222201', 'New Consultation'),
+('22222222-2222-4222-8222-222222222202', 'Follow-Up Review');
+INSERT IGNORE INTO appointment_status (Appointment_Status_ID, Appointment_Status) VALUES
+('22222222-2222-4222-8222-222222222301', 'Booked'),
+('22222222-2222-4222-8222-222222222302', 'Checked-In'),
+('22222222-2222-4222-8222-222222222303', 'Completed'),
+('22222222-2222-4222-8222-222222222304', 'Cancelled');
+INSERT IGNORE INTO appointment_priority (Appointment_Priority_ID, Appointment_Priority) VALUES
+('22222222-2222-4222-8222-222222222401', 'Routine'),
+('22222222-2222-4222-8222-222222222402', 'Urgent');
+INSERT IGNORE INTO availability_type (Availability_Type_ID, Availability_Type, Type_Description) VALUES
+('22222222-2222-4222-8222-222222222501', 'Outpatient Clinic', 'Scheduled outpatient clinic session');
+INSERT IGNORE INTO staff_availability (Staff_Availability_ID, Staff_ID, Department_ID, Availability_Type_ID, Day_Of_Week, Start_Of_Availability_Time, End_Of_Availability_Time) VALUES
+('22222222-2222-4222-8222-222222222511', '88888888-8888-4888-8888-888888888001', '11111111-1111-4111-8111-111111111401', '22222222-2222-4222-8222-222222222501', 'Friday', '09:00:00', '13:00:00');
+INSERT IGNORE INTO appointment (Appointment_ID, Patient_ID, Staff_ID, Clinic_ID, Referral_ID, Scheduled_Start_DateTime, Scheduled_End_DateTime, Appointment_Type_ID, Appointment_Reason, Appointment_Status_ID, Appointment_Priority_ID) VALUES
+('22222222-2222-4222-8222-222222222601', '99999999-9999-4999-8999-999999999401', '88888888-8888-4888-8888-888888888001', '22222222-2222-4222-8222-222222222101', NULL, CONCAT(CURDATE(), ' 09:30:00'), CONCAT(CURDATE(), ' 10:00:00'), '22222222-2222-4222-8222-222222222201', 'Exertional chest pain referred by GP', '22222222-2222-4222-8222-222222222303', '22222222-2222-4222-8222-222222222402'),
+('22222222-2222-4222-8222-222222222602', '99999999-9999-4999-8999-999999999401', '88888888-8888-4888-8888-888888888001', '22222222-2222-4222-8222-222222222101', NULL, CONCAT(CURDATE(), ' 11:00:00'), CONCAT(CURDATE(), ' 11:30:00'), '22222222-2222-4222-8222-222222222202', 'Post-angiogram ECG follow-up', '22222222-2222-4222-8222-222222222301', '22222222-2222-4222-8222-222222222401'),
+('22222222-2222-4222-8222-222222222603', '99999999-9999-4999-8999-999999999402', '88888888-8888-4888-8888-888888888001', '22222222-2222-4222-8222-222222222101', NULL, DATE_ADD(CONCAT(CURDATE(), ' 14:00:00'), INTERVAL 3 DAY), DATE_ADD(CONCAT(CURDATE(), ' 14:30:00'), INTERVAL 3 DAY), '22222222-2222-4222-8222-222222222201', 'Pre-operative cardiac clearance', '22222222-2222-4222-8222-222222222301', '22222222-2222-4222-8222-222222222401');
+INSERT IGNORE INTO check_in_type (Check_In_Type_ID, Check_In_Type) VALUES
+('22222222-2222-4222-8222-222222222701', 'Reception Desk'),
+('22222222-2222-4222-8222-222222222702', 'Self-Service Kiosk');
+INSERT IGNORE INTO check_in (Check_In_ID, Appointment_ID, Staff_ID, Check_In_Type_ID, Checked_In_DateTime) VALUES
+('22222222-2222-4222-8222-222222222711', '22222222-2222-4222-8222-222222222601', NULL, '22222222-2222-4222-8222-222222222702', CONCAT(CURDATE(), ' 09:18:00'));
+INSERT IGNORE INTO cancellation_reason (Cancellation_Reason_ID, Cancellation_Reason) VALUES
+('22222222-2222-4222-8222-222222222801', 'Patient Requested Reschedule'),
+('22222222-2222-4222-8222-222222222802', 'Emergency Theatre Overrun');
+-- Fires AFTER INSERT trigger cancel_appointment -> updates Appointment 603 status automatically to 'Cancelled'!
+INSERT IGNORE INTO cancellation (Cancellation_ID, Appointment_ID, Staff_ID, Cancellation_Reason_ID, Cancellation_Notes) VALUES
+('22222222-2222-4222-8222-222222222811', '22222222-2222-4222-8222-222222222603', '88888888-8888-4888-8888-888888888001', '22222222-2222-4222-8222-222222222801', 'Patient requested next-week slot');
+-- =====================================================================
+-- 4. ADMISSION & TRANSFERS (LINKED TO YOUR BEDS FOR QUERIES 6 & 7)
+-- =====================================================================
+INSERT IGNORE INTO admission (Admission_ID, Bed_ID, Order_ID, Admission_Type_ID, Admission_DateTime, Discharge_DateTime) VALUES
+('77777777-7777-4777-8777-777777777001', '11111111-1111-4111-8111-111111111913', NULL, '09b85c0a-ee5a-11f1-967a-5811223facac', DATE_SUB(NOW(), INTERVAL 1 DAY), NULL);
+INSERT IGNORE INTO patient_transfer (Patient_Transfer_ID, Admission_ID, From_Bed_ID, To_Bed_ID, Transfer_Reason, Transfer_DateTime) VALUES
+('77777777-7777-4777-8777-777777777101', '77777777-7777-4777-8777-777777777001', '11111111-1111-4111-8111-111111111911', '11111111-1111-4111-8111-111111111913', 'Transferred from Cardiac Care to Surgical Recovery post-op', NOW());
+-- =====================================================================
+-- 5. MODULE E: ENCOUNTERS, VITALS, ASSESSMENTS, NOTES, DIAGNOSES
+-- =====================================================================
+INSERT IGNORE INTO encounter_type (Encounter_Type_ID, Encounter_Type) VALUES
+('33333333-3333-4333-8333-333333333001', 'Outpatient Clinic'),
+('33333333-3333-4333-8333-333333333002', 'Emergency Attendance');
+INSERT IGNORE INTO encounter_status (Encounter_Status_ID, Encounter_Status) VALUES
+('33333333-3333-4333-8333-333333333101', 'In-Progress'),
+('33333333-3333-4333-8333-333333333102', 'Completed');
+INSERT IGNORE INTO encounter (Encounter_ID, Patient_ID, Appointment_ID, Clinic_ID, Department_ID, Admission_ID, Encounter_Status_ID, Encounter_Type_ID, Visit_Reason, Start_DateTime, End_DateTime) VALUES
+('33333333-3333-4333-8333-333333333201', '99999999-9999-4999-8999-999999999401', '22222222-2222-4222-8222-222222222601', '22222222-2222-4222-8222-222222222101', NULL, NULL, '33333333-3333-4333-8333-333333333102', '33333333-3333-4333-8333-333333333001', 'Evaluation of intermittent exertional chest pain', CONCAT(CURDATE(), ' 09:32:00'), CONCAT(CURDATE(), ' 09:58:00')),
+('33333333-3333-4333-8333-333333333202', '99999999-9999-4999-8999-999999999402', NULL, NULL, '11111111-1111-4111-8111-111111111403', '77777777-7777-4777-8777-777777777001', '33333333-3333-4333-8333-333333333101', '33333333-3333-4333-8333-333333333002', 'Acute right iliac fossa abdominal pain', DATE_SUB(NOW(), INTERVAL 1 DAY), NULL);
+INSERT IGNORE INTO encounter_staff (Encounter_Staff_ID, Encounter_ID, Staff_ID) VALUES
+('33333333-3333-4333-8333-333333333301', '33333333-3333-4333-8333-333333333201', '88888888-8888-4888-8888-888888888001'),
+('33333333-3333-4333-8333-333333333302', '33333333-3333-4333-8333-333333333202', '88888888-8888-4888-8888-888888888002');
+INSERT IGNORE INTO encounter_vitals (Encounter_Vitals_ID, Encounter_ID, Heart_Rate, Systolic_BP, Diastolic_BP, Temperature, Weight, Height, Oxygen_Saturation, Breathing_Rate, Staff_ID) VALUES
+('33333333-3333-4333-8333-333333333401', '33333333-3333-4333-8333-333333333201', 78, 134, 84, 36.8, 72.40, 168.50, 98, 16, '88888888-8888-4888-8888-888888888001'),
+('33333333-3333-4333-8333-333333333402', '33333333-3333-4333-8333-333333333202', 104, 118, 76, 38.3, 81.00, 179.00, 97, 20, '88888888-8888-4888-8888-888888888002');
+INSERT IGNORE INTO clinical_assessment (Clinical_Assessment_ID, Encounter_ID, Clinical_Notes_ID, Staff_ID) VALUES
+('33333333-3333-4333-8333-333333333501', '33333333-3333-4333-8333-333333333201', '09bcdd8a-ee5a-11f1-967a-5811223facac', '88888888-8888-4888-8888-888888888001');
+INSERT IGNORE INTO note_type (Note_Type_ID, Note_Type, Note_Type_Description) VALUES
+('33333333-3333-4333-8333-333333333601', 'Discharge Instructions', 'Patient-facing post-visit care and follow-up plan');
+INSERT IGNORE INTO encounter_notes (Encounter_Notes_ID, Encounter_ID, Note_Type_ID, Notes, Staff_ID) VALUES
+('33333333-3333-4333-8333-333333333611', '33333333-3333-4333-8333-333333333201', '33333333-3333-4333-8333-333333333601', 'Avoid heavy exertion until stress ECG and coronary angiogram review.', '88888888-8888-4888-8888-888888888001');
+INSERT IGNORE INTO encounter_diagnosis (Encounter_Diagnosis_ID, Encounter_ID, Diagnosis_ID, Diagnosis_Notes) VALUES
+('33333333-3333-4333-8333-333333333701', '33333333-3333-4333-8333-333333333201', '66666666-6666-4666-8666-666666666001', 'Working diagnosis of stable angina pending angiogram'),
+('33333333-3333-4333-8333-333333333702', '33333333-3333-4333-8333-333333333202', '66666666-6666-4666-8666-666666666002', 'Confirmed acute appendicitis; scheduled for emergency appendicectomy');
+-- =====================================================================
+-- 6. MODULE P: CODING SYSTEMS, PROCEDURES, THEATRE BOOKINGS, STAFF & EQUIPMENT
+-- =====================================================================
+INSERT IGNORE INTO coding_system (Coding_System_ID, Coding_System_Name, Version) VALUES
+('44444444-4444-4444-8444-444444444101', 'OPCS', '4.10'),
+('44444444-4444-4444-8444-444444444102', 'ICD', '10');
+INSERT IGNORE INTO diagnosis_code (Diagnosis_Code_ID, Diagnosis_Code, Coding_System_ID, Diagnosis_Name, Diagnosis_Description) VALUES
+('44444444-4444-4444-8444-444444444111', 'I20.9', '44444444-4444-4444-8444-444444444102', 'Angina pectoris, unspecified', 'Paroxysmal chest pain caused by transient myocardial ischaemia'),
+('44444444-4444-4444-8444-444444444112', 'K35.8', '44444444-4444-4444-8444-444444444102', 'Acute appendicitis, unspecified', 'Acute inflammation of the appendix requiring surgical intervention');
+INSERT IGNORE INTO procedure_complexity (Procedure_Complexity_ID, Complexity_Type) VALUES
+('44444444-4444-4444-8444-444444444401', 'Major'),
+('44444444-4444-4444-8444-444444444402', 'Intermediate');
+INSERT IGNORE INTO procedure_code (Procedure_Code_ID, Procedure_Code, Coding_System_ID, Procedure_Complexity_ID, Procedure_Name, Procedure_Description) VALUES
+('44444444-4444-4444-8444-444444444201', 'K49.1', '44444444-4444-4444-8444-444444444101', '44444444-4444-4444-8444-444444444401', 'Percutaneous transluminal coronary angioplasty', 'Catheter-based balloon dilation and stenting of coronary artery'),
+('44444444-4444-4444-8444-444444444202', 'H01.2', '44444444-4444-4444-8444-444444444101', '44444444-4444-4444-8444-444444444402', 'Emergency excision of appendix', 'Laparoscopic appendicectomy');
+INSERT IGNORE INTO procedure_status (Procedure_Status_ID, Procedure_Status) VALUES
+('44444444-4444-4444-8444-444444444301', 'Scheduled'),
+('44444444-4444-4444-8444-444444444302', 'Completed'),
+('44444444-4444-4444-8444-444444444303', 'Cancelled');
+INSERT IGNORE INTO anaesthesia_type (Anaesthesia_Type_ID, Anaesthesia_Type) VALUES
+('44444444-4444-4444-8444-444444444501', 'General Anaesthesia'),
+('44444444-4444-4444-8444-444444444502', 'Local Anaesthesia');
+INSERT IGNORE INTO procedure_order (Order_ID, Procedure_Code_ID, Room_ID, Procedure_Status_ID, Anaesthesia_Type_ID, Scheduled_Start_DateTime, Scheduled_End_DateTime, Actual_Start_DateTime, Actual_End_DateTime, Procedure_Complications) VALUES
+('55555555-5555-4555-8555-555555555001', '44444444-4444-4444-8444-444444444202', '11111111-1111-4111-8111-111111111803', '44444444-4444-4444-8444-444444444302', '44444444-4444-4444-8444-444444444501', CONCAT(CURDATE(), ' 08:00:00'), CONCAT(CURDATE(), ' 09:15:00'), CONCAT(CURDATE(), ' 08:05:00'), CONCAT(CURDATE(), ' 09:08:00'), NULL),
+('55555555-5555-4555-8555-555555555002', '44444444-4444-4444-8444-444444444201', '11111111-1111-4111-8111-111111111803', '44444444-4444-4444-8444-444444444301', '44444444-4444-4444-8444-444444444502', DATE_ADD(CONCAT(CURDATE(), ' 10:00:00'), INTERVAL 2 DAY), DATE_ADD(CONCAT(CURDATE(), ' 11:30:00'), INTERVAL 2 DAY), NULL, NULL, NULL);
+INSERT IGNORE INTO procedure_staff_role (Procedure_Staff_Role_ID, Procedure_Staff_Role) VALUES
+('44444444-4444-4444-8444-444444444601', 'Lead Surgeon');
+INSERT IGNORE INTO procedure_staff (Procedure_Staff_ID, Order_ID, Staff_ID, Procedure_Staff_Role_ID) VALUES
+('44444444-4444-4444-8444-444444444701', '55555555-5555-4555-8555-555555555001', '88888888-8888-4888-8888-888888888002', '44444444-4444-4444-8444-444444444601');
+INSERT IGNORE INTO storage_type (Storage_Type_ID, Storage_Type) VALUES
+('abababab-abab-4bab-8bab-ababababab11', 'Sterile Ambient');
+INSERT IGNORE INTO product (Product_ID, Storage_Type_ID, Product_Name, Product_Details, Storage_Conditions) VALUES
+('abababab-abab-4bab-8bab-ababababab21', 'abababab-abab-4bab-8bab-ababababab11', 'Laparoscopic Trocar Kit 12mm', 'Single-use sterile surgical trocar set', 'Store dry at 15-25C');
+INSERT IGNORE INTO inventory (Inventory_ID, Facility_ID, Product_ID, Item_Quantity, Exporation_Date) VALUES
+('abababab-abab-4bab-8bab-ababababab01', '11111111-1111-4111-8111-111111111101', 'abababab-abab-4bab-8bab-ababababab21', 45, '2028-06-30');
+INSERT IGNORE INTO procedure_equipment_items (Procedure_Equipment_ID, Order_ID, Inventory_ID, Quantity_Used) VALUES
+('44444444-4444-4444-8444-444444444801', '55555555-5555-4555-8555-555555555001', 'abababab-abab-4bab-8bab-ababababab01', 2);
+-- Fires AFTER INSERT trigger cancel_procedure -> updates Procedure Order 5002 status automatically to 'Cancelled'!
+INSERT IGNORE INTO procedure_cancellation (Procedure_Cancellation_ID, Order_ID, Cancellation_Reason_ID, Staff_ID) VALUES
+('44444444-4444-4444-8444-444444444901', '55555555-5555-4555-8555-555555555002', '22222222-2222-4222-8222-222222222802', '88888888-8888-4888-8888-888888888001');
+-- =====================================================================
+-- 7. LABS, BILLING & AUDIT SAMPLE ROWS (FOR QUERIES 5, 8 & 9)
+-- =====================================================================
+INSERT IGNORE INTO laboratory_test_info (Laboratory_test_info_ID, Result, Panels, Collection, Test_catalogue, Units, Reference_range, Abnormal_flag, Verification, Staff_id) VALUES
+('cdcdcdcd-cdcd-4cdc-8cdc-cdcdcdcdcd01', '14', 'Cardiac Biomarkers', 'Venous blood sample', 'TROP-HS', 'ng/L', 14, 'Normal', 'Verified', '88888888-8888-4888-8888-888888888001');
+INSERT IGNORE INTO follow_up_test_chain (Test_chain_ID, Laboratory_test_info_ID, Laboratory_order_ID) VALUES
+('cdcdcdcd-cdcd-4cdc-8cdc-cdcdcdcdcd11', 'cdcdcdcd-cdcd-4cdc-8cdc-cdcdcdcdcd01', 'cdcdcdcd-cdcd-4cdc-8cdc-cdcdcdcdcd21');
+INSERT IGNORE INTO laboratory_order (Laboratory_order_ID, Order_ID, Department_ID, Test_chain_ID, Laboratory_test_info_ID) VALUES
+('cdcdcdcd-cdcd-4cdc-8cdc-cdcdcdcdcd21', '55555555-5555-4555-8555-555555555001', '11111111-1111-4111-8111-111111111401', 'cdcdcdcd-cdcd-4cdc-8cdc-cdcdcdcdcd11', 'cdcdcdcd-cdcd-4cdc-8cdc-cdcdcdcdcd01');
+INSERT IGNORE INTO billing_details (Billing_ID, User_ID, Billing_Address) VALUES
+('efefefef-efef-4efe-8efe-efefefefef01', '99999999-9999-4999-8999-999999999201', '24 Mill Road, Cambridge CB1 2AD');
+INSERT IGNORE INTO invoice_status (Invoice_Status_ID, Invoice_Status) VALUES
+('efefefef-efef-4efe-8efe-efefefefef11', 'Unpaid');
+INSERT IGNORE INTO invoice (Invoice_ID, Staff_ID, Billing_ID, Facility_ID, Invoice_Status_ID, Invoice_Description) VALUES
+('efefefef-efef-4efe-8efe-efefefefef21', '88888888-8888-4888-8888-888888888001', 'efefefef-efef-4efe-8efe-efefefefef01', '11111111-1111-4111-8111-111111111101', 'efefefef-efef-4efe-8efe-efefefefef11', 'Cardiology Consultation & ECG');
+INSERT IGNORE INTO amount_due (Amount_Due_ID, Invoice_ID, Amount_Due) VALUES
+('efefefef-efef-4efe-8efe-efefefefef31', 'efefefef-efef-4efe-8efe-efefefefef21', 240.00);
+INSERT IGNORE INTO audit_type (Action_Type_ID, Action_Type) VALUES
+('f1f1f1f1-f1f1-4f1f-8f1f-f1f1f1f1f101', 'UPDATE');
+INSERT IGNORE INTO audit_log (Audit_ID, User_ID, Action_Type_ID) VALUES
+('f1f1f1f1-f1f1-4f1f-8f1f-f1f1f1f1f111', '99999999-9999-4999-8999-999999999203', 'f1f1f1f1-f1f1-4f1f-8f1f-f1f1f1f1f101');
+INSERT IGNORE INTO audit_db_update (Audit_Update_ID, Audit_ID, Table_Name, Record_ID) VALUES
+('f1f1f1f1-f1f1-4f1f-8f1f-f1f1f1f1f121', 'f1f1f1f1-f1f1-4f1f-8f1f-f1f1f1f1f111', 'encounter_diagnosis', '33333333-3333-4333-8333-333333333701');
+INSERT IGNORE INTO attribute_update (Attribute_Update_ID, Audit_Update_ID, Attribute_Name, Old_Attribute_Value, New_Attribute_Value) VALUES
+('f1f1f1f1-f1f1-4f1f-8f1f-f1f1f1f1f131', 'f1f1f1f1-f1f1-4f1f-8f1f-f1f1f1f1f121', 'Diagnosis_Notes', 'Initial chest pain assessment', 'Working diagnosis of stable angina pending angiogram');
+SET FOREIGN_KEY_CHECKS = 1;
