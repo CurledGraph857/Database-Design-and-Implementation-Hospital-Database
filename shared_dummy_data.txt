@@ -299,3 +299,139 @@ INSERT IGNORE INTO `diagnosis_procedures` (`Diagnosis_Procedures_ID`, `Diagnosis
 ('76767676-7676-4767-8767-767676767002', '66666666-6666-4666-8666-666666666002', '88888888-8888-4888-8888-888888888002', 'Pre-Operative Full Blood Count & Group/Save', DATE_SUB(NOW(), INTERVAL 1 DAY), DATE_SUB(NOW(), INTERVAL 1 DAY), 'Completed', 'Pre-surgical blood panel prior to laparoscopic appendicectomy');
 
 SET FOREIGN_KEY_CHECKS = 1;
+
+SET FOREIGN_KEY_CHECKS = 0;
+
+-- =====================================================================
+-- 1. ED'S REMAINING TABLES: PRIVACY, CONSENT, FILES, SUPPLIERS, PROCUREMENT, INSURANCE
+-- =====================================================================
+INSERT IGNORE INTO `privacy_preference_type` (`Privacy_Preference_Type_ID`, `Privacy_Preference_Type`, `Preference_Description`) VALUES
+('e1e1e1e1-e1e1-4e1e-8e1e-e1e1e1e1e001', 'SMS & Email', 'Receive appointment reminders via SMS and email'),
+('e1e1e1e1-e1e1-4e1e-8e1e-e1e1e1e1e002', 'Post Only', 'Receive clinical correspondence by postal mail only');
+
+INSERT IGNORE INTO `privacy_preference` (`Privacy_ID`, `User_ID`, `Privacy_Preference_Type_ID`, `Updated_At_DateTime`) VALUES
+('e1e1e1e1-e1e1-4e1e-8e1e-e1e1e1e1e011', '99999999-9999-4999-8999-999999999201', 'e1e1e1e1-e1e1-4e1e-8e1e-e1e1e1e1e001', NOW()),
+('e1e1e1e1-e1e1-4e1e-8e1e-e1e1e1e1e012', '99999999-9999-4999-8999-999999999202', 'e1e1e1e1-e1e1-4e1e-8e1e-e1e1e1e1e002', NOW());
+
+INSERT IGNORE INTO `file_storage` (`File_Storage_ID`, `User_ID`, `File_Type`, `File_Size`, `Storage_Key`, `Created_At_DateTime`, `Update_DateTime`) VALUES
+('e1e1e1e1-e1e1-4e1e-8e1e-e1e1e1e1e021', '99999999-9999-4999-8999-999999999203', '.pdf', 2048, 'invoices/2026/cardiology_consult_240.pdf', DATE_SUB(NOW(), INTERVAL 1 HOUR), NOW());
+
+INSERT IGNORE INTO `documents` (`Document_ID`, `File_Storage_ID`, `Document_Name`, `Document_Description`) VALUES
+('e1e1e1e1-e1e1-4e1e-8e1e-e1e1e1e1e031', 'e1e1e1e1-e1e1-4e1e-8e1e-e1e1e1e1e021', 'Cardiology Consultation Invoice PDF', 'Itemised outpatient consultation and ECG invoice');
+
+INSERT IGNORE INTO `invoice_attachment` (`Document_ID`, `Invoice_ID`) VALUES
+('e1e1e1e1-e1e1-4e1e-8e1e-e1e1e1e1e031', 'efefefef-efef-4efe-8efe-efefefefef21');
+
+INSERT IGNORE INTO `card_details` (`Card_ID`, `Billing_ID`, `Payment_Token`, `Last_4_Digits`, `Sort_Code`) VALUES
+('e1e1e1e1-e1e1-4e1e-8e1e-e1e1e1e1e041', 'efefefef-efef-4efe-8efe-efefefefef01', 'tok_uk_cambridge_9842', '4821', '201719');
+
+INSERT IGNORE INTO `invoice_item` (`Invoice_Item_ID`, `Invoice_ID`, `Invoice_Item_Total`) VALUES
+('e1e1e1e1-e1e1-4e1e-8e1e-e1e1e1e1e051', 'efefefef-efef-4efe-8efe-efefefefef21', 240.00);
+
+INSERT IGNORE INTO `order_invoice` (`Invoice_Item_ID`, `Order_ID`) VALUES
+('e1e1e1e1-e1e1-4e1e-8e1e-e1e1e1e1e051', '55555555-5555-4555-8555-555555555002');
+
+INSERT IGNORE INTO `insurance_company` (`Insurance_Company_ID`, `Insurance_Company_Name`, `Insurance_Company_PhoneNo`, `Insurance_Company_Address`) VALUES
+('e1e1e1e1-e1e1-4e1e-8e1e-e1e1e1e1e061', 'Bupa UK Healthcare', '+44 345 609 0111', '1 Angel Court, London EC2R 7HJ');
+
+INSERT IGNORE INTO `insurance_coverage` (`Insurance_Coverage_ID`, `Coverage_Name`) VALUES
+('e1e1e1e1-e1e1-4e1e-8e1e-e1e1e1e1e071', 'Comprehensive Outpatient & Surgical Cover');
+
+INSERT IGNORE INTO `insurance` (`Insurance_ID`, `Billing_ID`, `Insurance_Company_ID`, `Insurance_Coverage_ID`) VALUES
+('e1e1e1e1-e1e1-4e1e-8e1e-e1e1e1e1e081', 'efefefef-efef-4efe-8efe-efefefefef01', 'e1e1e1e1-e1e1-4e1e-8e1e-e1e1e1e1e061', 'e1e1e1e1-e1e1-4e1e-8e1e-e1e1e1e1e071');
+
+INSERT IGNORE INTO `insurance_claim` (`Invoice_Item_ID`, `Insurance_ID`) VALUES
+('e1e1e1e1-e1e1-4e1e-8e1e-e1e1e1e1e051', 'e1e1e1e1-e1e1-4e1e-8e1e-e1e1e1e1e081');
+
+INSERT IGNORE INTO `supplier` (`Supplier_ID`, `Card_ID`, `Supplier_Name`) VALUES
+('e1e1e1e1-e1e1-4e1e-8e1e-e1e1e1e1e091', 'e1e1e1e1-e1e1-4e1e-8e1e-e1e1e1e1e041', 'Cambridge Surgical Supplies Ltd');
+
+INSERT IGNORE INTO `supplier_product` (`Supplier_Product_ID`, `Supplier_ID`, `Product_ID`) VALUES
+('e1e1e1e1-e1e1-4e1e-8e1e-e1e1e1e1e101', 'e1e1e1e1-e1e1-4e1e-8e1e-e1e1e1e1e091', 'abababab-abab-4bab-8bab-ababababab21');
+
+INSERT IGNORE INTO `procurement_status_type` (`Procurement_Status_ID`, `Procurement_Status_Type`) VALUES
+('e1e1e1e1-e1e1-4e1e-8e1e-e1e1e1e1e111', 'Delivered'),
+('e1e1e1e1-e1e1-4e1e-8e1e-e1e1e1e1e112', 'Awaiting Delivery');
+
+INSERT IGNORE INTO `procurement` (`Invoice_Item_ID`, `Supplier_Product_ID`, `Procurement_Status_ID`, `Purchase_Quantity`, `Expected_Delivery_DateTime`) VALUES
+('e1e1e1e1-e1e1-4e1e-8e1e-e1e1e1e1e051', 'e1e1e1e1-e1e1-4e1e-8e1e-e1e1e1e1e101', 'e1e1e1e1-e1e1-4e1e-8e1e-e1e1e1e1e111', 50, DATE_ADD(NOW(), INTERVAL 2 DAY));
+
+-- =====================================================================
+-- 2. ASHTON'S REMAINING TABLES: NOK, CASE INFO, MESSAGING, ALERTS, HISTORY
+-- =====================================================================
+INSERT IGNORE INTO `middlename` (`MiddleName_ID`, `User_ID`, `MiddleName`) VALUES
+('a1a1a1a1-a1a1-4a1a-8a1a-a1a1a1a1a001', '99999999-9999-4999-8999-999999999201', 'Grace');
+
+INSERT IGNORE INTO `next_of_kin_info` (`Next_Of_Kin_ID`, `Phone_Number_ID`, `Last_Name`) VALUES
+('a1a1a1a1-a1a1-4a1a-8a1a-a1a1a1a1a011', '99999999-9999-4999-8999-999999999102', 'Whitaker');
+
+INSERT IGNORE INTO `emergency_contact_number` (`Emergency_Contact_ID`, `Patient_ID`, `Phone_Number_ID`) VALUES
+('a1a1a1a1-a1a1-4a1a-8a1a-a1a1a1a1a021', '99999999-9999-4999-8999-999999999401', '99999999-9999-4999-8999-999999999102');
+
+INSERT IGNORE INTO `attending_staff` (`Attending_Staff_ID`, `Staff_ID`) VALUES
+('a1a1a1a1-a1a1-4a1a-8a1a-a1a1a1a1a031', '88888888-8888-4888-8888-888888888001');
+
+INSERT IGNORE INTO `attending_staff_datetime` (`Attending_Staff_ID`, `Attending_Date_Time`) VALUES
+('a1a1a1a1-a1a1-4a1a-8a1a-a1a1a1a1a031', CONCAT(CURDATE(), ' 09:32:00'));
+
+INSERT IGNORE INTO `patient_case_info` (`Case_ID`, `Condition_severe`, `Attending_staff_list_ID`, `Case_open_date`, `Case_close_date`, `Symptom_ID`) VALUES
+('a1a1a1a1-a1a1-4a1a-8a1a-a1a1a1a1a041', 1, 'a1a1a1a1-a1a1-4a1a-8a1a-a1a1a1a1a031', 20261203, NULL, 'a1a1a1a1-a1a1-4a1a-8a1a-a1a1a1a1a099');
+
+INSERT IGNORE INTO `staff_case_history` (`Staff_ID`, `Case_id`) VALUES
+('88888888-8888-4888-8888-888888888001', 'a1a1a1a1-a1a1-4a1a-8a1a-a1a1a1a1a041');
+
+INSERT IGNORE INTO `message` (`Message_ID`, `Message_contents`) VALUES
+('a1a1a1a1-a1a1-4a1a-8a1a-a1a1a1a1a051', 'Reminder: Your Cardiology follow-up appointment at Addenbrooke''s is scheduled today at 11:00.');
+
+INSERT IGNORE INTO `communication` (`Communication_ID`, `User_ID`, `Template`, `Timestamp`, `Delivery_status`, `Message_ID`, `Message_contents`) VALUES
+('a1a1a1a1-a1a1-4a1a-8a1a-a1a1a1a1a061', '99999999-9999-4999-8999-999999999201', 'Appointment Reminder', NOW(), 1, 'a1a1a1a1-a1a1-4a1a-8a1a-a1a1a1a1a051', 'Reminder: Your Cardiology follow-up appointment at Addenbrooke''s is scheduled today at 11:00.');
+
+INSERT IGNORE INTO `notifications` (`Notifications_ID`, `User_id`, `Communication_channel`, `Notification_message`, `Template`, `Timestamp`) VALUES
+('a1a1a1a1-a1a1-4a1a-8a1a-a1a1a1a1a071', '99999999-9999-4999-8999-999999999201', 'SMS', 'Your troponin blood test results are verified and available.', 'Lab Results Alert', 1796400000);
+
+INSERT IGNORE INTO `alerts` (`Alert_ID`, `Communication_ID`, `Alert_message`, `Alert_Severe`) VALUES
+('a1a1a1a1-a1a1-4a1a-8a1a-a1a1a1a1a081', 'a1a1a1a1-a1a1-4a1a-8a1a-a1a1a1a1a061', 'Urgent surgical theatre escalation: Acute appendicitis admission', 1);
+
+INSERT IGNORE INTO `record_update_history` (`Record_Update_ID`, `Patient_ID`, `Record_Update_Action`, `Update_DateTime`) VALUES
+('a1a1a1a1-a1a1-4a1a-8a1a-a1a1a1a1a091', '99999999-9999-4999-8999-999999999401', 'Recorded outpatient cardiology vitals and working angina diagnosis', NOW());
+
+INSERT IGNORE INTO `weight_history` (`Weight_History_ID`, `Patient_ID`, `Date`, `Weight`) VALUES
+('a1a1a1a1-a1a1-4a1a-8a1a-a1a1a1a1a101', '99999999-9999-4999-8999-999999999401', 20261204, 72);
+
+INSERT IGNORE INTO `staff_sensitive_info` (`Staff_ID`, `Address`, `Password_hash`) VALUES
+('88888888-8888-4888-8888-888888888001', '14 Downing Street, Cambridge CB2 3EL', '$2y$10$syntheticHashedPasswordExample9876543210'),
+('88888888-8888-4888-8888-888888888002', '9 Chesterton Road, Cambridge CB4 3AD', '$2y$10$syntheticHashedPasswordExample1234567890');
+
+-- =====================================================================
+-- 3. ALAN'S REMAINING TABLES: ED VISIT, TRIAGE, HANDOVER, BED ASSIGNMENT, DISCHARGE, ALLERGIES
+-- =====================================================================
+INSERT IGNORE INTO `bed_assignment` (`Bed_Assignment_ID`, `Admission_ID`, `Bed_ID`, `Assignment_Reason`, `Assigned_DateTime`, `Released_DateTime`) VALUES
+('b1b1b1b1-b1b1-4b1b-8b1b-b1b1b1b1b001', '77777777-7777-4777-8777-777777777001', '11111111-1111-4111-8111-111111111913', 'Post-operative surgical recovery bed allocation', DATE_SUB(NOW(), INTERVAL 12 HOUR), NULL);
+
+INSERT IGNORE INTO `discharge` (`Discharge_ID`, `Admission_ID`, `Staff_id`, `Patient_Condition`, `Discharge_Status`, `Discharge_DateTime`) VALUES
+('b1b1b1b1-b1b1-4b1b-8b1b-b1b1b1b1b011', '77777777-7777-4777-8777-777777777001', '88888888-8888-4888-8888-888888888002', 'Afebrile, pain controlled, tolerating oral fluids', 'Planned Discharge', DATE_ADD(NOW(), INTERVAL 1 DAY));
+
+INSERT IGNORE INTO `arrival_mode` (`Arrival_Mode_ID`, `Arrival_Mode_Name`) VALUES
+('b1b1b1b1-b1b1-4b1b-8b1b-b1b1b1b1b021', 'Emergency Ambulance');
+
+INSERT IGNORE INTO `triage_level` (`Triage_Level_ID`, `Triage_Level_Name`, `Priority_Level`, `Triage_Description`) VALUES
+('b1b1b1b1-b1b1-4b1b-8b1b-b1b1b1b1b031', 'Very Urgent', 2, 'Requires immediate clinical assessment within 10 minutes');
+
+INSERT IGNORE INTO `first_responders_type` (`Responder_type_ID`, `Responder_type_name`, `Responder_description`) VALUES
+('b1b1b1b1-b1b1-4b1b-8b1b-b1b1b1b1b041', 'Paramedic', 'Pre-hospital emergency medical responder');
+
+INSERT IGNORE INTO `first_responders` (`First_Responder_ID`, `Staff_ID`, `Responder_type_ID`) VALUES
+('b1b1b1b1-b1b1-4b1b-8b1b-b1b1b1b1b051', '88888888-8888-4888-8888-888888888002', 'b1b1b1b1-b1b1-4b1b-8b1b-b1b1b1b1b041');
+
+INSERT IGNORE INTO `emergency_visit` (`Emergency_Visit_ID`, `Arrival_Mode_ID`, `Room_ID`, `Encounter_ID`, `Incident_location`) VALUES
+('b1b1b1b1-b1b1-4b1b-8b1b-b1b1b1b1b061', 'b1b1b1b1-b1b1-4b1b-8b1b-b1b1b1b1b021', '11111111-1111-4111-8111-111111111804', '33333333-3333-4333-8333-333333333202', '18 Trumpington Street, Cambridge');
+INSERT IGNORE INTO emergency_staff (Emergency_Staff_ID, Emergency_Visit_ID, First_Responder_ID) VALUES
+('b1b1b1b1-b1b1-4b1b-8b1b-b1b1b1b1b071', 'b1b1b1b1-b1b1-4b1b-8b1b-b1b1b1b1b061', 'b1b1b1b1-b1b1-4b1b-8b1b-b1b1b1b1b051');
+INSERT IGNORE INTO emergency_triage (Triage_ID, Emergency_Staff_ID, Triage_Level_ID, Triage_note) VALUES
+('b1b1b1b1-b1b1-4b1b-8b1b-b1b1b1b1b081', 'b1b1b1b1-b1b1-4b1b-8b1b-b1b1b1b1b071', 'b1b1b1b1-b1b1-4b1b-8b1b-b1b1b1b1b031', 'Severe right lower quadrant abdominal pain with guarding and pyrexia 38.3C');
+INSERT IGNORE INTO patient_handover (Patient_Handover_ID, Emergency_Visit_ID, Handover_From_Staff_ID, Handover_To_Staff_ID, Handover_Datetime, Handover_Reason) VALUES
+('b1b1b1b1-b1b1-4b1b-8b1b-b1b1b1b1b091', 'b1b1b1b1-b1b1-4b1b-8b1b-b1b1b1b1b061', '88888888-8888-4888-8888-888888888001', '88888888-8888-4888-8888-888888888002', DATE_SUB(NOW(), INTERVAL 23 HOUR), 'Surgical handover for emergency laparoscopic appendicectomy');
+INSERT IGNORE INTO patient_allergies (Allergy_ID, Patient_ID, Allergy_Note, Allergen_Name, Allergy_Type) VALUES
+('b1b1b1b1-b1b1-4b1b-8b1b-b1b1b1b1b101', '99999999-9999-4999-8999-999999999401', 'Develops widespread urticarial rash within 30 minutes of administration', 'Penicillin V', 'Medication'),
+('b1b1b1b1-b1b1-4b1b-8b1b-b1b1b1b1b102', '99999999-9999-4999-8999-999999999402', 'Contact dermatitis on prolonged exposure; use nitrile surgical gloves', 'Natural Rubber Latex', 'Environmental / Material');
+SET FOREIGN_KEY_CHECKS = 1;
