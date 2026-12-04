@@ -803,12 +803,12 @@ INSERT INTO `diagnoses_details` (`Diagnoses_ID`, `Patient_ID`, `Condition_descri
 --
 
 CREATE TABLE `diagnosis` (
-  `Diagnosis_ID` char(36) NOT NULL,
-  `Patient_ID` char(36) NOT NULL,
-  `Staff_ID` char(36) NOT NULL,
-  `Diagnosis_Code_ID` char(36) NOT NULL,
-  `Diagnosis_Procedures_ID` char(36) DEFAULT NULL,
-  `Severity_Type_ID` char(36) NOT NULL
+  `Diagnosis_ID` uuid NOT NULL,
+  `Patient_ID` uuid NOT NULL,
+  `Staff_ID` uuid NOT NULL,
+  `Diagnosis_Code_ID` uuid NOT NULL,
+  `Diagnosis_Procedures_ID` uuid DEFAULT NULL,
+  `Severity_Type_ID` uuid NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
@@ -840,9 +840,9 @@ INSERT INTO `diagnosis_code` (`Diagnosis_Code_ID`, `Diagnosis_Code`, `Coding_Sys
 --
 
 CREATE TABLE `diagnosis_procedures` (
-  `Diagnosis_Procedures_ID` char(36) NOT NULL,
-  `Diagnosis_ID` char(36) NOT NULL,
-  `Staff_ID` char(36) NOT NULL,
+  `Diagnosis_Procedures_ID` uuid NOT NULL,
+  `Diagnosis_ID` uuid NOT NULL,
+  `Staff_ID` uuid NOT NULL,
   `Procedure_Name` varchar(100) NOT NULL,
   `Procedure_Due` datetime DEFAULT NULL,
   `Completed_Date` datetime DEFAULT NULL,
@@ -1398,14 +1398,14 @@ INSERT INTO `laboratory_test_info` (`Laboratory_test_info_ID`, `Result`, `Panels
 --
 
 CREATE TABLE `medication_order` (
-  `Medication_ID` char(36) NOT NULL,
-  `Product_ID` char(36) NOT NULL,
-  `Order_ID` char(36) NOT NULL,
-  `Staff_ID` char(36) NOT NULL,
-  `Document_ID` char(36) DEFAULT NULL,
+  `Medication_ID` uuid NOT NULL,
+  `Product_ID` uuid NOT NULL,
+  `Order_ID` uuid NOT NULL,
+  `Staff_ID` uuid NOT NULL,
+  `Document_ID` uuid DEFAULT NULL,
   `Medication` varchar(30) NOT NULL,
   `Prescription_Date` datetime NOT NULL,
-  `Pharmacy_ID` char(36) NOT NULL,
+  `Pharmacy_ID` uuid NOT NULL,
   `Expiration_Date` datetime DEFAULT NULL,
   `Status` varchar(20) NOT NULL DEFAULT 'Pending',
   `Dosage_Instructions` text NOT NULL,
@@ -1497,11 +1497,11 @@ CREATE TABLE `notifications` (
 --
 
 CREATE TABLE `orders` (
-  `Order_ID` char(36) NOT NULL,
-  `Priority` char(36) NOT NULL,
-  `Consent_ID` char(36) NOT NULL,
-  `Encounter_ID` char(36) NOT NULL,
-  `Staff_ID` char(36) NOT NULL,
+  `Order_ID` uuid NOT NULL,
+  `Priority` uuid NOT NULL,
+  `Consent_ID` uuid NOT NULL,
+  `Encounter_ID` uuid NOT NULL,
+  `Staff_ID` uuid NOT NULL,
   `Order_Datetime` datetime NOT NULL,
   `Instructions` text DEFAULT NULL,
   `Created_At` datetime NOT NULL DEFAULT current_timestamp(),
@@ -1633,9 +1633,9 @@ INSERT INTO `patient_transfer` (`Patient_Transfer_ID`, `Admission_ID`, `From_Bed
 --
 
 CREATE TABLE `pharmacy` (
-  `Pharmacy_ID` char(36) NOT NULL,
-  `Document_ID` char(36) DEFAULT NULL,
-  `Prescription_ID` char(36) DEFAULT NULL,
+  `Pharmacy_ID` uuid NOT NULL,
+  `Document_ID` uuid DEFAULT NULL,
+  `Prescription_ID` uuid DEFAULT NULL,
   `Address` varchar(60) NOT NULL,
   `Company_Email` varchar(255) DEFAULT NULL,
   `Company_Phone` varchar(20) DEFAULT NULL
@@ -1677,8 +1677,8 @@ INSERT INTO `phone_number` (`Phone_number_ID`, `User_ID`, `Phone_number`) VALUES
 --
 
 CREATE TABLE `prescription` (
-  `Prescription_ID` char(36) NOT NULL,
-  `Consuming_Time_ID` char(36) NOT NULL,
+  `Prescription_ID` uuid NOT NULL,
+  `Consuming_Time_ID` uuid NOT NULL,
   `Medication_Name` varchar(255) NOT NULL,
   `Dosage` varchar(100) NOT NULL,
   `Daily_Consumption` int(11) NOT NULL DEFAULT 1
@@ -1699,7 +1699,7 @@ INSERT INTO `prescription` (`Prescription_ID`, `Consuming_Time_ID`, `Medication_
 --
 
 CREATE TABLE `prescription_consumption_time` (
-  `Consuming_Time_ID` char(36) NOT NULL,
+  `Consuming_Time_ID` uuid NOT NULL,
   `Consumation_Time_Name` varchar(50) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
@@ -1718,7 +1718,7 @@ INSERT INTO `prescription_consumption_time` (`Consuming_Time_ID`, `Consumation_T
 --
 
 CREATE TABLE `priority` (
-  `Priority_Status_ID` char(36) NOT NULL,
+  `Priority_Status_ID` uuid NOT NULL,
   `Priority_Type` varchar(20) NOT NULL,
   `Description` varchar(100) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
@@ -2048,7 +2048,7 @@ INSERT INTO `room_type` (`Room_Type_ID`, `Room_Type`) VALUES
 --
 
 CREATE TABLE `severity_type` (
-  `Severity_Type_ID` char(36) NOT NULL,
+  `Severity_Type_ID` uuid NOT NULL,
   `Severity_Type` varchar(20) NOT NULL,
   `Description` text DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
