@@ -252,7 +252,7 @@ INSERT IGNORE INTO `consent` (`Consent_ID`, `Patient_ID`, `Consent_Type_ID`, `Co
 -- =====================================================================
 -- 2. PRIORITY & ORDERS (MATCHES procedure_order.Order_ID & laboratory_order.Order_ID)
 -- =====================================================================
-INSERT IGNORE INTO `priority` (`Priority`, `Priority_Type`, `Description`) VALUES
+INSERT IGNORE INTO `priority` (`Priority_Status_ID`, `Priority_Type`, `Description`) VALUES
 ('70707070-7070-4707-8707-707070707001', 'High', 'Urgent surgical or acute clinical requirement'),
 ('70707070-7070-4707-8707-707070707002', 'Routine', 'Standard outpatient investigation or planned procedure');
 
@@ -290,7 +290,7 @@ INSERT IGNORE INTO `severity_type` (`Severity_Type_ID`, `Severity_Type`, `Descri
 ('75757575-7575-4757-8757-757575757002', 'Severe', 'Requires urgent hospital admission and surgical intervention');
 
 -- Note: Diagnosis_ID 6001 & 6002 match your encounter_diagnosis.Diagnosis_ID rows!
-INSERT IGNORE INTO `diagnosis` (`Diagnosis_ID`, `Patient_ID`, `Staff_ID`, `Diagnosis_Code_ID`, `Diagnosis_Procedures_ID`, `Serverity_Type_ID`) VALUES
+INSERT IGNORE INTO `diagnosis` (`Diagnosis_ID`, `Patient_ID`, `Staff_ID`, `Diagnosis_Code_ID`, `Diagnosis_Procedures_ID`, `Severity_Type_ID`) VALUES
 ('66666666-6666-4666-8666-666666666001', '99999999-9999-4999-8999-999999999401', '88888888-8888-4888-8888-888888888001', '44444444-4444-4444-8444-444444444111', '76767676-7676-4767-8767-767676767001', '75757575-7575-4757-8757-757575757001'),
 ('66666666-6666-4666-8666-666666666002', '99999999-9999-4999-8999-999999999402', '88888888-8888-4888-8888-888888888002', '44444444-4444-4444-8444-444444444112', '76767676-7676-4767-8767-767676767002', '75757575-7575-4757-8757-757575757002');
 
