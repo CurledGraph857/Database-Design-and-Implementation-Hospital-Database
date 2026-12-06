@@ -4710,6 +4710,7 @@ ALTER TABLE `communication`
 ALTER TABLE `consent`
   ADD CONSTRAINT `Connect Consent to Consent_Type` FOREIGN KEY (`Consent_Type_ID`) REFERENCES `consent_type` (`Consent_Type_ID`),
   ADD CONSTRAINT `Connect Consent to Patient_Medical_Record` FOREIGN KEY (`Patient_ID`) REFERENCES `patient_medical_record` (`Patient_ID`) ON DELETE CASCADE;
+  ADD CONSTRAINT `CHK_Consent_Withdrawal` CHECK (Consent_Withdrawal_DateTime > Consent_DateTime);
 
 --
 -- Constraints for table `department`
