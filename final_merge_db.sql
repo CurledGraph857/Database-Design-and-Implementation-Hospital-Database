@@ -4672,6 +4672,8 @@ ALTER TABLE `cancellation`
 --
 ALTER TABLE `card_details`
   ADD CONSTRAINT `Connect Card_Details to Billing_Details` FOREIGN KEY (`Billing_ID`) REFERENCES `billing_details` (`Billing_ID`) ON DELETE CASCADE;
+  ADD CONSTRAINT `CHK_Last_4_Digits` CHECK (CHAR_LENGTH(`Last_4_Digits`) = 4),
+  ADD CONSTRAINT `CHK_Sort_Code` CHECK (CHAR_LENGTH(`Sort_Code`) = 6);
 
 --
 -- Constraints for table `check_in`
@@ -4851,6 +4853,7 @@ ALTER TABLE `facility`
 ALTER TABLE `file_storage`
   ADD CONSTRAINT `Connect File_Storage to User_Details` FOREIGN KEY (`User_ID`) REFERENCES `user_details` (`User_ID`) ON DELETE SET NULL,
   ADD CONSTRAINT `file_storage_ibfk_1` FOREIGN KEY (`File_Type_ID`) REFERENCES `file_type` (`File_Type_ID`);
+  ADD CONSTRAINT `CHK_File_Storage_Update` CHECK (`Update_DateTime` > `Created_At_DateTime`);
 
 --
 -- Constraints for table `first_responders`
